@@ -84,7 +84,7 @@ dialog::backdrop{background:#000a}
 dialog .cap{background:#ffd400;color:#17181a;padding:22px 24px}
 dialog h2{font:400 30px/1.05 var(--big)}dialog .cap p{margin:6px 0 0}
 dialog .in{padding:18px 24px 24px}dialog ul{margin:0 0 16px;padding-left:20px}dialog li{margin:5px 0}
-dialog .act button{background:#17181a;color:#fff}:root[data-theme=dark] dialog .act button:first-child{background:#ffd400;color:#17181a}
+dialog .act button{background:light-dark(#17181a,#ffd400);color:light-dark(#fff,#17181a)}
 dialog .act button+button{background:none;color:inherit}
 .ad{position:absolute;inset:0;z-index:6;background:linear-gradient(#8fd3f5,#d9f1fb 72%,#7d8a5a 72%);display:grid;place-items:center;align-content:center;padding:16px;color:#17181a;overflow:auto}
 .ad>div{background:#fff;border:10px solid #3b3f45;border-radius:4px;padding:clamp(18px,4vw,44px);text-align:center;width:min(620px,100%);position:relative;box-shadow:0 14px 0 -4px #0002}
@@ -99,6 +99,9 @@ header .go{display:flex;gap:8px;margin-left:auto;flex:none}
 header .go button{background:var(--on);color:var(--c);border-radius:8px;padding:0 16px;font-weight:700}
 #fr span:not(:empty){background:#17181a;color:#fff;border-radius:99px;padding:1px 8px;margin-left:6px;font-size:14px}
 .seg{display:inline-flex;background:var(--field);border-radius:10px;box-shadow:0 2px 8px #0003;margin-top:8px;padding:4px;vertical-align:top;margin-right:8px}
+#lb{background:#f2b705;color:#17181a;border-radius:10px;box-shadow:0 2px 8px #0003;margin-top:8px;padding:0 14px;font-weight:700;min-height:48px;vertical-align:top}
+#ldlg[open]{display:flex;flex-direction:column}#ldlg .cap{background:#f2b705}#ldlg{overflow:hidden}#ldlg .cap{flex:none}#loot{min-height:0}#ldlg .in{min-height:0;display:flex;flex-direction:column;padding-bottom:18px}#loot{overflow:auto;margin:0 0 14px}#ldlg .act{flex:none}
+#loot{list-style:none;padding:0;flex:1;align-content:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px}#loot li{margin:0;padding:10px 12px;border-radius:8px;border:2px dashed var(--line);color:var(--soft);font-size:15px;line-height:1.3}#loot .got{background:#f2b705;border-color:#f2b705;color:#17181a;font-weight:700}
 .seg button,.pct button{background:none;border-radius:7px;padding:0 14px;font-weight:700;min-height:40px}
 .seg button[aria-pressed=true],.pct button[aria-pressed=true]{background:var(--c);color:var(--on)}
 form{margin:0}form label{display:block;font-size:15px;font-weight:500}
@@ -137,18 +140,19 @@ footer{font-size:13px}}
 <div id="map"><canvas id="base"></canvas><canvas id="top" tabindex="0" role="img" aria-label="Карта Москвы с магазинами выбранной сети"></canvas>
 <div id="find"><div class="bar"><input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="sug" aria-label="Район, метро, улица или координаты" placeholder="Район, метро или улица" autocomplete="off" enterkeyhint="search">
 <button id="aim" aria-pressed="false" title="Поставить себя на карту" aria-label="Поставить себя на карту"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button></div>
-<ul id="sug" role="listbox" hidden></ul><div class="seg" role="group" aria-label="Режим карты"><button data-mode="util" aria-pressed="true">Утилизация</button><button data-mode="hunt" aria-pressed="false">Охота</button></div><div id="say"><span id="msg" role="status">Раскатываем карту…</span><button id="near" hidden>Ближайший ко мне</button></div></div>
+<ul id="sug" role="listbox" hidden></ul><div class="seg" role="group" aria-label="Режим карты"><button data-mode="util" aria-pressed="true">Утилизация</button><button data-mode="hunt" aria-pressed="false">Охота</button></div><button id="lb" aria-label="Коллекция легендарных вещей">Клад <span id="lc"></span></button><div id="say"><span id="msg" role="status">Раскатываем карту…</span><button id="near" hidden>Ближайший ко мне</button></div></div>
 <section id="card" aria-label="Выбранный магазин" hidden><div class="cap"><b id="cn"></b><span id="ca"></span><button id="x" aria-label="Закрыть">×</button></div>
 <div class="in" id="util"><p id="cl">До следующей утилизации</p><strong id="left"></strong><p id="when"></p>
-<dl><dt>На вынос</dt><dd id="junk"></dd><dt>На дверях</dt><dd id="guard"></dd><dt>Мусоровоз</dt><dd id="eta"></dd></dl>
+<dl><dt id="jl">На вынос</dt><dd id="junk"></dd><dt id="gl">На дверях</dt><dd id="guard"></dd><dt>Мусоровоз</dt><dd id="eta"></dd></dl>
 <div class="act"><button id="honk">Посигналить</button><button id="next">Другой рядом</button></div></div>
 <div class="in" id="hunt" hidden><ul id="game"></ul><form id="hform"><label>Кого заметили?<input id="hn" maxlength="40" placeholder="Например, йогурт" autocomplete="off"></label>
 <div class="pct" role="group" aria-label="Размер уценки"><button type="button" data-p="20">−20%</button><button type="button" data-p="30">−30%</button><button type="button" data-p="50" aria-pressed="true">−50%</button><button type="button" data-p="70">−70%</button></div><button class="main">Отметить уценку</button></form></div></section>
 <div class="ad" id="ad" role="dialog" aria-label="Реклама" hidden><div><b>Тут могла быть ваша реклама</b><p id="adp">Но её нет, поэтому сейчас будет карта.</p><div class="act"><button id="adgo" disabled>Карта через 3</button><button id="adpro">Убрать рекламу</button></div></div></div>
 <div id="zoom"><button id="zi" aria-label="Приблизить">+</button><button id="zo" aria-label="Отдалить">−</button></div></div>
 </main>
-<footer>Магазины, расписание и мусоровозы выдуманы, с настоящими сетями сайт не связан. Просрочку есть не надо. Карта: © <a href="https://www.openstreetmap.org/copyright">участники OpenStreetMap</a>, Overture Maps.</footer>
+<footer>Магазины, мусорки, расписание и мусоровозы выдуманы, с настоящими сетями сайт не связан. Просрочку есть не надо, в мусорки лазить тоже. Карта: © <a href="https://www.openstreetmap.org/copyright">участники OpenStreetMap</a>, Overture Maps.</footer>
 <div id="fly" aria-hidden="true"></div>
+<dialog id="ldlg" aria-labelledby="lh"><div class="cap"><h2 id="lh">Коллекция хлама</h2><p id="lp"></p></div><div class="in"><ul id="loot"></ul><div class="act"><button id="lx">Закрыть</button></div></div></dialog>
 <dialog id="fridge" aria-labelledby="fh"><div class="cap"><h2 id="fh">Холодильник</h2><p id="fp"></p><button id="fx" aria-label="Закрыть холодильник">×</button></div>
 <form id="fform"><label>Продукт<input id="fn" maxlength="40" placeholder="Сметана" autocomplete="off"></label><label>Годен до<input id="fd" type="date"></label><button class="main" id="fadd">Положить на полку</button></form>
 <ul id="shelf"></ul><p id="fst" role="status"></p></dialog>
@@ -172,6 +176,245 @@ const NETS=[
 ];
 const JUNK=['14 йогуртов с характером','сырники, помнящие лето','полбатона философии','салат «Вчерашний цезарь»','8 бананов цвета ночи','кефир, перешедший в сыр','сосиски на пенсии','торт «Прощальный»','хумус, который всё понял','творог повышенной зрелости','курица-гриль, вторая смена','авокадо: было рано, стало поздно'];
 const GUARD=['Валера, делает вид, что не видит','баба Нюра, видит всё','кот Утиль, берёт колбасой','Семёныч, спит с 2014 года','никого, но камера обижается','стажёр Глеб, сам голодный'];
+// Вещи в мусорках: по одной на мусорку, без повторов. Новые дописывайте в конец, порядок не меняйте.
+const THINGS=[
+ "когтеточка в упаковке, диван уже ободран",
+ "левый валенок, ищет правый",
+ "гитара с одной, но гордой струной",
+ "самовар, видевший трёх царей",
+ "глобус без Австралии",
+ "лыжи, купленные на вырост",
+ "пластинка, где заело на самом интересном",
+ "аквариум для сухопутных рыбок",
+ "будильник, проспавший всё",
+ "торшер с характером",
+ "шахматы без ферзя, зато с пуговицей",
+ "зонт, боящийся дождя",
+ "люстра на полпути к театру",
+ "скалка с боевым прошлым",
+ "пазл на 999 деталей из тысячи",
+ "баян, анекдоты прилагаются",
+ "печатная машинка без буквы «ы»",
+ "чемодан без ручки, тот самый",
+ "вешалка в форме вопроса",
+ "кактус, переживший хозяев",
+ "ёлка, стоявшая до мая",
+ "сервиз для особого случая, который не настал",
+ "ковёр со стены, скучает по фотографиям",
+ "телевизор, на котором стояла салфетка",
+ "салфетка, лежавшая под вазой",
+ "ваза, стоявшая на салфетке",
+ "диплом по специальности «прочее»",
+ "кеды выпускника 1987 года",
+ "бинокль, смотрящий в прошлое",
+ "мяч, улетевший к соседям в 2003 году",
+ "коньки, не дождавшиеся зимы",
+ "пульт от неизвестно чего",
+ "зарядка от телефона, которого уже нет",
+ "кастрюля с крышкой от другой кастрюли",
+ "крышка от другой кастрюли",
+ "сковорода, к которой прилипает всё, даже взгляды",
+ "чайник со свистком и мнением",
+ "термос, хранящий обиду тёплой",
+ "кружка «Лучший начальник», без начальника",
+ "ложка, которой копали туннель",
+ "штопор, убеждённый трезвенник",
+ "вилка, но от розетки",
+ "удлинитель, уставший тянуть",
+ "лампочка с последней идеей",
+ "фонарик, боящийся темноты",
+ "свеча на торт в виде цифры 4",
+ "открытка «С Новым 1996 годом»",
+ "календарь с лучшей пятницей",
+ "дневник с двойкой по поведению",
+ "тетрадь с одной исписанной страницей",
+ "ручка, которая писала, пока её не попросили",
+ "циркуль, ходящий кругами",
+ "линейка на 29 сантиметров",
+ "портфель с окаменевшим бутербродом",
+ "рюкзак туриста, дошедшего до подъезда",
+ "палатка, которую так и не собрали обратно",
+ "спальный мешок для дневного сна",
+ "компас, указывающий на холодильник",
+ "карта сокровищ, залитая чаем",
+ "удочка с рыбацкими преувеличениями",
+ "сапог, пойманный вместо щуки",
+ "надувной матрас с тихим вздохом",
+ "ласты для прогулок по лужам",
+ "маска для сна с открытыми глазами",
+ "плавательный круг в форме бублика",
+ "соломенная шляпа с огородного пугала",
+ "огородное пугало, уволенное за доброту",
+ "лейка, поливавшая только себя",
+ "грабли, на которые наступали дважды",
+ "лопата с зимней депрессией",
+ "санки без тормозов и совести",
+ "велосипед с квадратным настроением",
+ "самокат, уехавший в закат и вернувшийся",
+ "скейтборд, на котором сушили бельё",
+ "гантели в упаковке, с первого января",
+ "абонемент в спортзал, ни разу не вспотел",
+ "скакалка, завязанная морским узлом",
+ "обруч, крутивший роман",
+ "ракетка без тенниса",
+ "боксёрская груша, готовая простить",
+ "кубок за участие в очереди",
+ "медаль за терпение в поликлинике",
+ "грамота «Самый громкий сосед»",
+ "дрель, которую наконец забрали у соседа",
+ "молоток, видевший чужие пальцы",
+ "шуруп, оставшийся после сборки шкафа",
+ "инструкция к шкафу на шведском",
+ "дверца шкафа, ведущая в никуда",
+ "табуретка на трёх ногах и честном слове",
+ "кресло с вмятиной по фигуре дедушки",
+ "диван, проглотивший мелочь на отпуск",
+ "раскладушка, складывающаяся внезапно",
+ "подушка с чужими снами",
+ "одеяло, которое всегда перетягивали",
+ "пододеяльник, съевший наволочку",
+ "носок, сбежавший из стирки",
+ "варежка на резинке, без ребёнка",
+ "шапка, которую мама просила надеть",
+ "шарф длиной в один сериал",
+ "свитер с оленем в профиль",
+ "пиджак с выпускного, узок в мечтах",
+ "галстук, завязанный папой навсегда",
+ "подтяжки для поднятия духа",
+ "ремень с лишней дыркой после праздников",
+ "тапок, гроза комаров",
+ "домашний халат с двумя высшими",
+ "фартук с картой борща",
+ "бигуди тёти Люды, всё ещё горячие",
+ "расчёска оптимиста",
+ "парик для официальных встреч",
+ "зеркало, говорившее правду",
+ "духи «Красная электричка»",
+ "помада цвета «развод»",
+ "пудреница с разведданными",
+ "брошь в виде неизвестного насекомого",
+ "бусы, рассыпавшиеся на свидании",
+ "кольцо от занавески, принятое за предложение",
+ "серёжка, вторая у подруги",
+ "часы с кукушкой на больничном",
+ "кукушка, уволенная из часов",
+ "песочные часы с пляжа в Анапе",
+ "барометр, показывающий «ну такое»",
+ "градусник, преувеличивающий для школы",
+ "весы, врущие в правильную сторону",
+ "мясорубка, рычащая на гостей",
+ "миксер с головокружением",
+ "тостер, стреляющий без предупреждения",
+ "вафельница, забывшая рецепт",
+ "соковыжималка, выжатая сама",
+ "микроволновка с одиноким «дзынь»",
+ "утюг, который точно выключили",
+ "стиральная доска, звезда рок-группы",
+ "пылесос, подавившийся конструктором",
+ "деталь конструктора, найденная пяткой",
+ "кукла, моргающая по расписанию",
+ "плюшевый медведь на дистанционке",
+ "резиновая утка, свидетель пения в душе",
+ "мочалка с философским взглядом",
+ "заводной заяц без завода",
+ "юла, у которой всё кругом",
+ "неваляшка, которая наконец прилегла",
+ "кубик с одной собранной стороной",
+ "домино, закрытое «рыбой» в 1979 году",
+ "лото без бочонка «барабанные палочки»",
+ "карты, где пять тузов",
+ "кроссворд с одним неотгаданным словом",
+ "книга, заложенная на третьей странице",
+ "том энциклопедии от «Г» до «Гусь»",
+ "детектив, где на полях написан убийца",
+ "поваренная книга с угрозами",
+ "любовный роман, дочитанный в метро не до конца",
+ "сборник тостов, слегка нетрезвый",
+ "словарь языка, на котором говорит кот",
+ "путеводитель по коридорам МФЦ",
+ "талон в электронную очередь, номер А404",
+ "проездной на трамвай, который отменили",
+ "билет в кино на два места, оба пустые",
+ "кассета с надписью «Не стирать!»",
+ "видеомагнитофон, жующий от нервов",
+ "плеер, батарейки перекатаны зубами",
+ "дискета с курсовой",
+ "мышка, но компьютерная, кот разочарован",
+ "клавиатура с крошками трёх эпох",
+ "монитор, служивший обогревателем",
+ "модем, поющий по ночам",
+ "антенна, ловящая слухи",
+ "радиоприёмник, настроенный скептически",
+ "телефон с диском, палец застрял",
+ "визитка человека-оркестра",
+ "барабан, подаренный племяннику врагами",
+ "треугольник, солист оркестра",
+ "дудка, под которую никто не пляшет",
+ "скрипка, пощадившая соседей",
+ "пианино, вернее его педаль",
+ "метроном, вечно спешащий",
+ "микрофон с караоке, видел страшное",
+ "диско-шар с юбилея бухгалтерии",
+ "гирлянда, где перегорела одна, не горят все",
+ "мишура, найденная в июле",
+ "костюм Снеговика, подтаял",
+ "борода Деда Мороза, запасная",
+ "посох, посланный по адресу",
+ "уши зайца с корпоратива",
+ "корона из бургерной, законный наследник ищется",
+ "мантия профессора заочных наук",
+ "академическая шапочка, велика умом",
+ "счёты с непогашенным долгом",
+ "сейф, код внутри",
+ "ключ от квартиры, где деньги лежат",
+ "замок от калитки без забора",
+ "почтовый ящик, полный надежд",
+ "конверт с пометкой «Срочно», 1999 год",
+ "марка с портретом неизвестного хомяка",
+ "колесо хомяка-марафонца",
+ "клетка для попугая, сбежал с выражениями",
+ "поводок воображаемой собаки",
+ "бабушкина шаль, почти не кусается",
+ "миска с надписью «Не кот»",
+ "скворечник на двух хозяев с ипотекой",
+ "сачок для ловли момента",
+ "банка с деревенским воздухом",
+ "огурец, засоленный на память",
+ "закатка с пометкой «или варенье, или нет»",
+ "матрёшка, внутри только вопросы",
+ "балалайка для деловых переговоров",
+ "лапти с подсветкой",
+ "кокошник для видеозвонков",
+ "прялка, работавшая без вайфая",
+ "веретено со снотворным эффектом",
+ "лампа, джинн переехал",
+ "ковёр-самолёт, рейс задержан",
+ "скатерть-самобранка на диете",
+ "сапоги-скороходы, пробег скручен",
+ "шапка-невидимка, кажется",
+ "волшебная палочка, гарантия истекла",
+ "хрустальный шар с помехами",
+ "туфелька, размер не подошёл никому",
+ "зеркальце от машины, видит только прошлое",
+ "освежитель «Ёлочка», мечтавший о лесе",
+ "аптечка, где только зелёнка",
+ "знак «Кирпич», мягкий",
+ "дорожный конус, снявшийся в кино",
+ "каска прораба с цветочной клумбой",
+ "рулетка, измерявшая терпение",
+ "обои в цветочек, одного куска не хватило",
+ "плинтус, ниже которого падало настроение",
+ "дверной звонок с соловьиным кашлем",
+ "коврик «Добро пожаловать», передумал",
+ "цветочный горшок, хранитель запасного ключа",
+ "фикус из бухгалтерии, знает все зарплаты",
+ "степлер, укушенный коллегами",
+ "дырокол с мешком конфетти",
+];
+// Легендарные вещи из золотых мусорок: каждая находится один раз
+const LEGENDS=['Первая в мире сосиска в тесте','Чек, который вас попросили сохранить','Пропуск во вторник','Корона Борща Первого','Последняя маршрутка, целиком','Недостающая деталь от всего','Автограф бабы Нюры','Ключ от мусоропровода Кремля','Золотой пакет с пакетами','Второй носок, тот самый','Бутерброд, упавший маслом вверх','Счастливый билет, несъеденный','Пельмень, сваренный в 1861 году','Скидка 146%','Прошлогодний снег, свежий','Тишина после ремонта у соседей','Йогурт, который открылся аккуратно','Рыцарский тапок','Синяя изолента всевластия','Кнопка «Отменить понедельник»','Пульт от мусоровоза','Дача на Марсе, шесть соток','Чашка, не давшая трещину в отношениях','Вечный огурец'];
+const KEEPER=['енот на полставки','голубь Аркадий','две вороны, посменно','дворник Рашид, философ','кошка Мурка, директор двора','никто, но всем видно'];
+const BIN={c:'#3d5a66',on:'#fff'},GOLD={c:'#f2b705',on:'#17181a'};
 const CREW=['Зина','Борис Контейнерович','Мятая Молния'];
 const BEEP=['Би-бип!','Дорогу йогуртам!','Везу деликатесы','Пахнет премией','Не сигналь, я нежный','Контейнер, я дома!','Это не я, это сыр'];
 
@@ -179,7 +422,7 @@ const $=i=>document.getElementById(i),store={get(k){try{return JSON.parse(localS
 let pro=!!store.get('pro'),net=NETS.find(n=>n.id===store.get('net')&&(!n.pro||pro))||NETS[0];
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
-const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const rng=a=>()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),a|1);t=((t+Math.imul(t^(t>>>7),t|61))|0)^t;return((t^(t>>>14))>>>0)/4294967296};
 const num=(n,a,b,c)=>n+' '+(n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c);
 
 // ───── Список сетей
@@ -234,7 +477,7 @@ function keep(name,changed){const L={items:(store.get(name)||[]).filter(i=>i&&i.
    const mine=L.items.filter(i=>!i.s),ids=new Set(mine.map(i=>i.id));
    L.items=[...mine,...[...R].filter(([id])=>!ids.has(id)&&!L.gone.includes(id)).map(([id,d])=>({...d,id,s:1}))];L.col=col;L.ok=true;save();push()},()=>{L.ok=false;L.col=null;changed()})};
  return L}
-const cloud=async()=>{try{const[db,u]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]),id=db&&await u?.id();if(!id)return;for(const[n,l]of[['fridge',food],['hunt',game]])l.link(db.collection('data/users/'+id+'/lists/'+n))}catch{}};
+const cloud=async()=>{try{const[db,u]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]),id=db&&await u?.id();if(!id)return;for(const[n,l]of[['fridge',food],['hunt',game],['loot',loot]])l.link(db.collection('data/users/'+id+'/lists/'+n))}catch{}};
 
 // ───── Холодильник
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,plus=n=>{const d=new Date;d.setDate(d.getDate()+n);return ymd(d)};
@@ -250,7 +493,9 @@ function shelf(){const l=food.items.filter(i=>!Number.isNaN(leftD(i.till))).sort
   a.append(act(leftD(i.till)<0?'Вызвать мусоровоз':'Съедено',()=>{undo=i;food.del(i.id);if(leftD(i.till)<0&&window.garbage){$('fridge').close();window.garbage(i.name)}else{cheer=`Спасено: ${i.name}. Мусоровоз уехал ни с чем.`;shelf()}}),
    act('Изменить',()=>{editing=i.id;$('fn').value=i.name;$('fd').value=i.till;$('fadd').textContent='Сохранить';$('fn').focus()}),act('Убрать',()=>{undo=i;cheer=`Убрано: ${i.name}.`;food.del(i.id)}));e.append(a);return e}));
  const s=$('fst');s.replaceChildren();if(undo&&cheer)s.append(cheer+' ',act('Вернуть',()=>{const u=undo;undo=null;cheer='';food.gone=food.gone.filter(x=>x!==u.id);food.put({...u,id:uid()})}));else s.textContent=food.ok?'Полки сохраняются в вашем аккаунте.':'Полки сохраняются только в этом браузере.'}
-const food=keep('fridge',()=>shelf()),game=keep('hunt',()=>window.trophies?.());
+const food=keep('fridge',()=>shelf()),game=keep('hunt',()=>window.trophies?.()),loot=keep('loot',()=>album());
+function album(){const has=new Set(loot.items.map(i=>i.id)),n=LEGENDS.filter((_,i)=>has.has('g'+i)).length;$('lc').textContent=`${n}/${LEGENDS.length}`;$('lp').textContent=n===LEGENDS.length?'Собрано всё. Вы официально хранитель хлама.':n?`Найдено ${n} из ${LEGENDS.length}`:'Пока пусто. Ловите золотые мусорки на карте, они быстро исчезают.';$('loot').replaceChildren(...LEGENDS.map((t,i)=>has.has('g'+i)?el('li',t,'got'):el('li','Не найдено')).sort((a,b)=>b.className.length-a.className.length))}
+album();$('lb').onclick=()=>{album();$('ldlg').showModal()};$('lx').onclick=()=>$('ldlg').close();$('ldlg').onclick=e=>{if(e.target===$('ldlg'))$('ldlg').close()};
 $('fd').value=plus(3);shelf();
 $('fr').onclick=()=>{undo=null;cheer='';shelf();$('fridge').showModal()};$('fx').onclick=()=>$('fridge').close();$('fridge').onclick=e=>{if(e.target===$('fridge'))$('fridge').close()};
 $('fform').onsubmit=e=>{e.preventDefault();const name=$('fn').value.trim(),till=$('fd').value;if(!name||!till){(name?$('fd'):$('fn')).focus();$('fst').textContent=name?'Укажите, до какого числа годен.':'Напишите, что кладёте.';return}
@@ -284,9 +529,16 @@ const cache={};
 function shops(n){return cache[n.id]||=dist.flatMap(d=>{const R=rng(hash(n.id+d.name)),out=[],k=n.n===1?+(R()<.35):Math.max(1,Math.round(n.n*(.6+R()*.8)));
  for(let t=0;t<k*12&&out.length<k&&d.good.length;t++){const p=d.good[R()*d.good.length|0];if(out.some(o=>Math.hypot(o.x-p.x,o.y-p.y)<240))continue;
   const e=p.e.find(e=>e.nm&&e.c>0),times=[7+R()*3,13+R()*3,20.5+R()*3].map(h=>Math.round(h*12)*5);
-  const j=[...JUNK].sort(()=>R()-.5).slice(0,2);
+  const j1=R()*JUNK.length|0,j2=(j1+1+(R()*(JUNK.length-1)|0))%JUNK.length,j=[JUNK[j1],JUNK[j2]];
   out.push({x:p.x,y:p.y,node:p.i,net:n,d,addr:e.nm+', '+(1+R()*88|0)+(R()<.25?'А':''),times,junk:j.join(', '),guard:GUARD[R()*GUARD.length|0]})}
  return out})}
+
+// Мусорки: по две на район, видны при любой сети
+const bins=(()=>{const taken=NETS.flatMap(n=>shops(n)),out=[];let k=0;
+ for(const d of dist)for(let j=0;j<2&&k<THINGS.length;j++){const R=rng(hash('bin'+d.name+j));let best=null,bs=-1;
+  for(let t=0;t<14&&d.good.length;t++){const p=d.good[R()*d.good.length|0];let m=600;for(const o of taken)m=Math.min(m,Math.hypot(o.x-p.x,o.y-p.y));for(const o of out)m=Math.min(m,Math.hypot(o.x-p.x,o.y-p.y)/2);if(m>bs){bs=m;best=p}}
+  if(best)out.push({bin:1,x:best.x,y:best.y,node:best.i,d,addr:best.e.find(e=>e.nm&&e.c>0).nm+', во дворе',times:[5+R()*4,12+R()*4,19+R()*4].map(h=>Math.round(h*12)*5),junk:THINGS[k++],guard:KEEPER[R()*KEEPER.length|0]})}
+ return out})();
 
 // ───── Вид и рисование
 const top=$('top'),base=$('base'),T=top.getContext('2d'),B=base.getContext('2d'),off=document.createElement('canvas'),O=off.getContext('2d');
@@ -329,6 +581,14 @@ function pin(s,big){const x=sx(s.x),y=sy(s.y);if(x<-40||y<-10||x>w+40||y>h+70)re
  const r=big?22:15;T.fillStyle='#0003';T.beginPath();T.ellipse(x,y,r*.5,r*.2,0,0,7);T.fill();
  T.fillStyle=n.c;T.strokeStyle='#fff';T.lineWidth=2;T.beginPath();T.moveTo(x,y);T.bezierCurveTo(x-r*.4,y-r*.7,x-r,y-r*1.05,x-r,y-r*1.75);T.arc(x,y-r*1.75,r,Math.PI,0);T.bezierCurveTo(x+r,y-r*1.05,x+r*.4,y-r*.7,x,y);T.fill();T.stroke();
  T.fillStyle=n.g;T.beginPath();T.arc(x,y-r*1.75,r*.72,0,7);T.fill();T.fillStyle=n.gi;T.font=`400 ${r*.78}px "Dela Gothic One","Arial Black",sans-serif`;T.textAlign='center';T.textBaseline='middle';T.fillText(n.sign,x,y-r*1.72)}
+function binAt(b,big){const x=sx(b.x),y=sy(b.y);if(x<-40||y<-10||x>w+40||y>h+50)return;const g=b.gold,now=performance.now(),k=(big?1.7:g?1.45:v.m>13?.5:1)*(g&&!calm.matches?1+.06*Math.sin(now/180):1);T.save();T.translate(x,y);T.scale(k,k);
+ if(g){T.strokeStyle='#17181a';T.lineWidth=5;T.beginPath();T.arc(0,-11,23,0,7);T.stroke();T.strokeStyle=GOLD.c;T.lineWidth=3;T.beginPath();T.arc(0,-11,23,-1.57,-1.57+6.283*Math.max(0,(b.till-Date.now())/LIFE));T.stroke()}
+ T.fillStyle='#0003';T.beginPath();T.ellipse(0,0,14,3.5,0,0,7);T.fill();T.lineJoin='round';T.lineWidth=1.8;T.strokeStyle='#fff';
+ T.fillStyle=g?GOLD.c:BIN.c;T.beginPath();T.moveTo(-12,-17);T.lineTo(12,-17);T.lineTo(9.5,-2);T.lineTo(-9.5,-2);T.closePath();T.stroke();T.fill();
+ T.fillStyle='#f58220';T.beginPath();T.arc(3,-20,4.5,0,7);T.fill(); // краешек вещи
+ T.fillStyle=g?'#a87400':'#253b45';T.beginPath();T.roundRect(-14,-21,28,5,2);T.stroke();T.fill();
+ T.fillStyle='#ffffff59';for(const q of[-6,-1,4])T.fillRect(q,-14,2,9);
+ T.fillStyle='#17181a';for(const q of[-7,7]){T.beginPath();T.arc(q,-1,2.6,0,7);T.fill()}T.restore()}
 function trophy(g){const x=sx(g.x),y=sy(g.y)-(at(g)?78:v.m>13?16:56);if(x<-50||y<-30||x>w+50||y>h+60)return;const s='−'+g.pct+'%';T.font='400 14px "Dela Gothic One","Arial Black",sans-serif';const k=T.measureText(s).width/2+9;
  T.fillStyle='#ffd400';T.strokeStyle='#17181a';T.lineWidth=2;T.beginPath();T.roundRect(x-k,y-13,k*2,26,5);T.fill();T.stroke();T.fillStyle='#17181a';T.textAlign='center';T.textBaseline='middle';T.fillText(s,x,y+1)}
 function lorry(t,now){const x=sx(t.x),y=sy(t.y);if(x<-60||y<-60||x>w+60||y>h+60)return;const busy=t.stop>0;T.save();T.translate(x,y-(calm.matches?0:Math.abs(Math.sin(now/90+t.k))*(busy?2.2:1.1)));T.scale(t.dir*1.15,1.15);
@@ -346,6 +606,15 @@ function bubble(s,x,y){T.font='700 14px "Golos Text",sans-serif';const k=T.measu
 
 // ───── Мусоровозы: кратчайшие пути по дорогам от выбранного магазина
 let trucks=[],tree=null;
+// Золотые мусорки: появляются в видимой части карты и через минуту с небольшим исчезают
+const LIFE=75e3;let golds=[],nextGold=0;
+function goldTick(){const now=Date.now();if(golds.some(g=>g.till<=now)){const lost=golds.filter(g=>g.till<=now);golds=golds.filter(g=>g.till>now);if(lost.includes(sel))close();tell();if(mode==='util'&&!sel)$('msg').textContent='Золотую мусорку увезли. Будет другая.'}
+ if(!$('ad').hidden||document.hidden||mode!=='util'||!w){nextGold=Math.max(nextGold,now+6e3);return}
+ if(now<nextGold||golds.length>1||v.m>25)return;
+ const has=new Set([...loot.items.map(i=>i.id),...golds.map(g=>g.id)]),left=LEGENDS.map((t,i)=>({t,id:'g'+i})).filter(l=>!has.has(l.id));if(!left.length)return;
+ const card=sel?$('card').offsetHeight+30:60,spot=good.filter(n=>{const x=sx(n.x),y=sy(n.y);return x>40&&x<w-80&&y>230&&y<h-card&&!golds.some(o=>Math.hypot(sx(o.x)-x,sy(o.y)-y)<90)&&![...shops(net),...bins].some(o=>Math.hypot(sx(o.x)-x,sy(o.y)-y)<34)});if(!spot.length){nextGold=now+4e3;return}
+ const p=spot[Math.random()*spot.length|0],l=left[Math.random()*left.length|0];golds.push({bin:1,gold:1,id:l.id,junk:l.t,x:p.x,y:p.y,node:p.i,addr:p.e.find(e=>e.nm&&e.c>0).nm+', сияет',guard:'никто, хватайте',till:now+LIFE});nextGold=now+35e3+Math.random()*25e3;$('msg').textContent='Появилась золотая мусорка!'}
+setInterval(goldTick,1000);
 function routes(from){const D=new Map([[from,0]]),P=new Map,done=new Set,q=[[0,from]];
  const push=i=>{q.push(i);let k=q.length-1;while(k){const p=k-1>>1;if(q[p][0]<=q[k][0])break;[q[p],q[k]]=[q[k],q[p]];k=p}};
  const pop=()=>{const r=q[0],l=q.pop();if(q.length){q[0]=l;let k=0;for(;;){let c=2*k+1;if(c>=q.length)break;if(c+1<q.length&&q[c+1][0]<q[c][0])c++;if(q[k][0]<=q[c][0])break;[q[k],q[c]]=[q[c],q[k]];k=c}}return r};
@@ -367,10 +636,11 @@ function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  if(w&&h){if(dirty)drawBase(now);if(trucks.length&&!calm.matches)drive(dt,now);
  T.setTransform(dpr,0,0,dpr,0,0);T.clearRect(0,0,w,h);
  if(area){const s=dpr/v.m;T.setTransform(s,0,0,s,dpr*w/2-v.x*s,dpr*h/2-v.y*s);T.strokeStyle=net.c;T.globalAlpha=.09;T.fillStyle=net.c;T.fill(area.P);T.globalAlpha=1;T.lineWidth=3*v.m;T.setLineDash([9*v.m,6*v.m]);T.stroke(area.P);T.setLineDash([]);T.setTransform(dpr,0,0,dpr,0,0)}
+ if(mode==='util')for(const b of bins)if(b!==sel)binAt(b);
  for(const s of shops(net))if(s!==sel)pin(s);
  
  if(me){const x=sx(me.x),y=sy(me.y);T.fillStyle='#1769e0';T.strokeStyle='#fff';T.lineWidth=3;T.beginPath();T.arc(x,y,9,0,7);T.fill();T.stroke();T.fillStyle='#1769e02e';T.beginPath();T.arc(x,y,20+(calm.matches?0:4*Math.sin(now/400)),0,7);T.fill()}
- if(sel)pin(sel,1);if(mode==='hunt')for(const g of game.items)if(g.net===net.id)trophy(g);[...trucks].sort((a,b)=>a.y-b.y).forEach(t=>lorry(t,now))}
+ if(mode==='util')for(const g of golds)if(g!==sel)binAt(g);if(sel)sel.bin?binAt(sel,1):pin(sel,1);if(mode==='hunt')for(const g of game.items)if(g.net===net.id)trophy(g);[...trucks].sort((a,b)=>a.y-b.y).forEach(t=>lorry(t,now))}
  requestAnimationFrame(frame)}
 const fit=()=>{const r=$('map').getBoundingClientRect();if(!r.width||!r.height)return;w=r.width;h=r.height;dpr=Math.min(2,devicePixelRatio||1);for(const c of[top,base]){c.width=w*dpr;c.height=h*dpr}off.width=w*dpr*(1+2*PAD);off.height=h*dpr*(1+2*PAD);painted=null;dirty=true};
 const mro=new ResizeObserver(fit);mro.observe($('map'));fit();document.fonts?.ready.then(()=>{painted=null;dirty=true});
@@ -383,7 +653,7 @@ $('zi').onclick=()=>zoom(.6);$('zo').onclick=()=>zoom(1/.6);
 const ptr=new Map;let moved=0,pinch=0,aim=false;
 const pos=e=>{const r=top.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 const truckAt=(x,y)=>trucks.find(t=>Math.abs(sx(t.x)-x)<32&&Math.abs(sy(t.y)-14-y)<22);
-function shopAt(x,y){let b=null,bd=v.m>13?16:24;for(const s of shops(net)){const d=Math.hypot(sx(s.x)-x,sy(s.y)-(v.m>13?0:24)-y);if(d<bd){bd=d;b=s}}return b}
+function shopAt(x,y){if(mode==='util'){const g=golds.find(g=>Math.hypot(sx(g.x)-x,sy(g.y)-16-y)<34);if(g)return g}let b=null,bd=v.m>13?16:24;for(const s of shops(net)){const d=Math.hypot(sx(s.x)-x,sy(s.y)-(v.m>13?0:24)-y);if(d<bd){bd=d;b=s}}if(mode==='util')for(const s of bins){const d=Math.hypot(sx(s.x)-x,sy(s.y)-10-y);if(d<Math.min(bd,20)){bd=d;b=s}}return b}
 top.addEventListener('pointerdown',e=>{top.setPointerCapture(e.pointerId);if(!ptr.size)moved=0;ptr.set(e.pointerId,pos(e));fly=null;pinch=0;$('sug').hidden=true});
 top.addEventListener('pointermove',e=>{const p=pos(e),o=ptr.get(e.pointerId);if(!o){top.classList.toggle('hit',!!(truckAt(...p)||shopAt(...p)));return}
  if(ptr.size===1){moved+=Math.hypot(p[0]-o[0],p[1]-o[1]);if(moved>5){v.x-=(p[0]-o[0])*v.m;v.y-=(p[1]-o[1])*v.m;clamp()}}
@@ -427,31 +697,33 @@ const byMe=()=>[...shops(net)].sort((a,b)=>Math.hypot(a.x-me.x,a.y-me.y)-Math.hy
 $('near').onclick=()=>pick(byMe()[0]);
 
 // ───── Карточка магазина
-function pick(s){sel=s;$('cn').textContent=s.net.name;$('ca').textContent=s.addr;const H=mode==='hunt';$('util').hidden=H;$('hunt').hidden=!H;if(H)trophies();else{$('junk').textContent=s.junk;$('guard').textContent=s.guard}$('card').hidden=true;void $('card').offsetWidth;$('card').hidden=false;if(H)trucks=[];else{send(s);tick()}
+function pick(s){sel=s;$('cn').textContent=s.gold?'Золотая мусорка':s.bin?'Мусорка':s.net.name;$('honk').textContent=s.gold?'Забрать в клад':'Посигналить';$('next').textContent=s.gold?'Показать клад':'Другой рядом';$('jl').textContent=s.bin?'Внутри':'На вынос';$('gl').textContent=s.bin?'Сторожит':'На дверях';$('card').style.cssText=s.bin?`--c:${(s.gold?GOLD:BIN).c};--on:${(s.gold?GOLD:BIN).on}`:'';$('ca').textContent=s.addr;const H=mode==='hunt';$('util').hidden=H;$('hunt').hidden=!H;if(H)trophies();else{$('junk').textContent=s.junk;$('guard').textContent=s.guard}$('card').hidden=true;void $('card').offsetWidth;$('card').hidden=false;if(H)trucks=[];else{send(s);tick()}
  const m=Math.min(v.m,3.2),ch=$('card').offsetHeight,wide=w>=700;go(s.x-(wide?90*m:0),s.y+(wide?0:(ch-104)/2-35)*m,m)}
 function close(){sel=null;trucks=[];$('card').hidden=true}
 $('x').onclick=close;
-$('next').onclick=()=>{const o=sel,l=shops(net).filter(s=>s!==o&&!seen.has(s));seen.add(o);const n=l.sort((a,b)=>Math.hypot(a.x-o.x,a.y-o.y)-Math.hypot(b.x-o.x,b.y-o.y))[0];if(n)pick(n);else seen.clear()};
+$('next').onclick=()=>{if(sel.gold)return $('lb').click();const o=sel,l=(o.bin?bins:shops(net)).filter(s=>s!==o&&!seen.has(s));seen.add(o);const n=l.sort((a,b)=>Math.hypot(a.x-o.x,a.y-o.y)-Math.hypot(b.x-o.x,b.y-o.y))[0];if(n)pick(n);else seen.clear()};
 const seen=new Set;
-$('honk').onclick=()=>{const now=performance.now();trucks.forEach((t,i)=>{t.say=BEEP[(Math.random()*BEEP.length|0)];t.till=now+1800+i*400})};
+$('honk').onclick=()=>{if(sel.gold){const g=sel;golds=golds.filter(x=>x!==g);loot.put({id:g.id,day:plus(0)});close();$('msg').textContent='В кладе: '+g.junk;return}const now=performance.now();trucks.forEach((t,i)=>{t.say=BEEP[(Math.random()*BEEP.length|0)];t.till=now+1800+i*400})};
 // ───── Охота: пользователь сам отмечает уценку, которую видел
 let pct=50;
-const at=g=>sel&&g.net===sel.net.id&&Math.hypot(g.x-sel.x,g.y-sel.y)<2;
+const at=g=>sel&&!sel.bin&&g.net===sel.net.id&&Math.hypot(g.x-sel.x,g.y-sel.y)<2;
 window.trophies=()=>{if(mode==='hunt')tell();if(!sel||mode!=='hunt')return;$('game').replaceChildren(...game.items.filter(at).map(g=>{const e=el('li');e.append(el('b',`Дикий зверь: ${g.name}, −${g.pct}%`),el('span',`Подходить тихо. Замечен ${g.day.split('-').reverse().slice(0,2).join('.')} `));const a=el('div');
  a.append(act('В холодильник',()=>{editing=null;$('fadd').textContent='Положить на полку';$('fn').value=g.name;$('fd').value=plus(1);undo=null;cheer='';shelf();$('fst').textContent='Добыча почти дома. Проверьте срок на упаковке и положите на полку.';$('fridge').showModal();$('fd').focus()}),act('Ушёл',()=>game.del(g.id)));e.append(a);return e}))};
 document.querySelector('.pct').onclick=e=>{const b=e.target.closest('[data-p]');if(b){pct=+b.dataset.p;for(const o of document.querySelectorAll('[data-p]'))o.setAttribute('aria-pressed',o===b)}};
 $('hform').onsubmit=e=>{e.preventDefault();const name=$('hn').value.trim();if(!name){$('hn').focus();return}game.put({name,pct,net:sel.net.id,x:sel.x,y:sel.y,addr:sel.addr,day:plus(0)});$('hn').value='';pick(sel)};
-function setMode(m){if(m===mode)return;const s=sel;mode=m;store.set('mode',m);for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===m);trucks=[];if(s&&(m==='hunt'||s.times))pick(s);else close();tell()}
+function setMode(m){if(m===mode)return;const s=sel;mode=m;store.set('mode',m);for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===m);trucks=[];if(s&&!s.bin&&(m==='hunt'||s.times))pick(s);else close();tell()}
 document.querySelector('.seg').onclick=e=>{const b=e.target.closest('[data-mode]');b&&setMode(b.dataset.mode)};
-function tick(){if(!sel||mode==='hunt')return;const now=Date.now()+3*36e5,day=Math.floor(now/864e5)*864e5; // московское время
+function tick(){if(!sel||mode==='hunt')return;if(sel.gold){const d=Math.max(0,Math.ceil((sel.till-Date.now())/1000));$('cl').textContent='Исчезнет через';$('left').textContent=`0${d/60|0}:${String(d%60).padStart(2,'0')}`;$('when').textContent='Мусоровозы тоже её заметили';eta();return}const now=Date.now()+3*36e5,day=Math.floor(now/864e5)*864e5; // московское время
  const all=[...sel.times.map(t=>day+t*6e4),day+864e5+sel.times[0]*6e4],hot=all.find(t=>now>=t&&now<t+6e4),n=all.find(t=>t>now),d=Math.ceil((n-now)/1000),z=x=>String(x).padStart(2,'0'),hm=t=>new Date(t).toISOString().slice(11,16);
- $('cl').textContent=hot?'Утилизация':'До следующей утилизации';$('left').textContent=hot?'Выносят!':`${z(d/3600|0)}:${z((d/60|0)%60)}:${z(d%60)}`;
+ $('cl').textContent=sel.bin?hot?'Утилизация мусорки':'До утилизации мусорки':hot?'Утилизация':'До следующей утилизации';$('left').textContent=hot?'Выносят!':`${z(d/3600|0)}:${z((d/60|0)%60)}:${z(d%60)}`;
  $('when').textContent=(hot?'Следующая ':'')+(n<day+864e5?'сегодня':'завтра')+' в '+hm(n)+' по Москве'+(me?`, от вас ${far(Math.hypot(sel.x-me.x,sel.y-me.y))}`:'');
- const t=trucks.filter(t=>t.to).sort((a,b)=>a.rest-b.rest)[0],load=trucks.find(t=>t.stop>0);$('eta').textContent=load?`«${load.name}» уже грузит`:t?`«${t.name}» в ${far(t.rest)} отсюда`:trucks.length?'все разъехались, сейчас вернутся':'застрял в пробке'}
+ eta()}
+function eta(){const t=trucks.filter(t=>t.to).sort((a,b)=>a.rest-b.rest)[0],load=trucks.find(t=>t.stop>0);$('eta').textContent=load?`«${load.name}» уже грузит`:t?`«${t.name}» в ${far(t.rest)} отсюда`:trucks.length?'все разъехались, сейчас вернутся':'застрял в пробке'}
 const far=m=>m<950?Math.max(10,Math.round(m/10)*10)+' м':(m/1000).toFixed(1).replace('.',',')+' км';
 setInterval(tick,500);
 
 // ───── Выбор сети и тарифа
+window.gdv={bins,golds:()=>golds,rush:()=>{nextGold=0;goldTick()},shops:()=>shops(net),pick,at:s=>[sx(s.x),sy(s.y)]};
 function choice(n){const same=n===net;net=n;if(!same||pro)ad();store.set('net',n.id);close();seen.clear();nets();tell()}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){const id=b.dataset.n;choice(NETS.find(n=>n.id===id));document.querySelector(`[data-n=${id}]`).focus({preventScroll:true})}});
 $('buy').onclick=()=>{pro=!pro;store.set('pro',pro);$('dlg').close();strips();choice(pro?NETS.find(n=>n.pro):net.pro?NETS[0]:net)};
