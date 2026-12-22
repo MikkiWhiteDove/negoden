@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Шуточная карта: когда магазин у дома выносит просрочку">
+<meta property="og:title" content="Годен до вчера">
+<meta property="og:description" content="Шуточная карта: когда магазин у дома выносит просрочку">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e2231a'/%3E%3Cpath d='M9 11h14l-1.5 15h-11zM7 7h18v3H7zM13 4h6v3h-6z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Годен до вчера</title>
+<style>
+@font-face{font-family: 'Dela Gothic One'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/DelaGothicOne-cyrillic-0.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family: 'Dela Gothic One'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/DelaGothicOne-latin-2.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Golos Text'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/GolosText-cyrillic-3.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family: 'Golos Text'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/GolosText-latin-4.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Golos Text'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/GolosText-cyrillic-3.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family: 'Golos Text'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/GolosText-latin-4.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Golos Text'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/GolosText-cyrillic-3.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family: 'Golos Text'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/GolosText-latin-4.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191a1d);--ink:light-dark(#17181a,#f3f3f1);--soft:light-dark(#5a5d63,#b4b6bb);--line:light-dark(#dcdcd8,#383a40);--field:light-dark(#fff,#24262a);--c:#e2231a;--on:#fff;--big:"Dela Gothic One","Arial Black",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Golos Text",system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+header{background:var(--c);color:var(--on);display:flex;align-items:center;gap:8px 28px;padding:14px 24px;transition:background .35s}
+h1{font:400 clamp(24px,3.4vw,40px)/1.05 var(--big);margin:0;flex:none}
+header p{margin:0;flex:1;max-width:44ch;line-height:1.3}
+header :focus-visible{outline-color:var(--on)}
+main{display:grid;grid-template-columns:clamp(232px,25vw,330px) minmax(0,1fr);min-height:0}
+nav{overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+h2{font-size:16px;font-weight:700;margin:0}
+#paid h2{margin-top:10px}
+.list{display:grid;gap:8px}
+.net{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:var(--c);color:var(--on);border-radius:10px;padding:10px 12px;min-height:66px;position:relative;transition:transform .15s}
+.net i{width:42px;height:42px;border-radius:50%;background:var(--g);color:var(--gi);font:400 18px/42px var(--big);text-align:center}
+.net b{display:block;font:400 19px/1.15 var(--big)}
+.net small{font-size:14px;line-height:1.25;display:block}
+.net[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.net:active{transform:scale(.98)}
+.lock{position:relative;border-radius:10px;overflow:hidden}
+.lock>span{display:grid;animation:fog 3.2s ease-in-out infinite alternate}
+.lock:nth-child(2)>span{animation-delay:-1.1s}.lock:nth-child(3)>span{animation-delay:-2.2s}
+.lock>button{position:absolute;inset:0;width:100%;background:none;display:grid;place-items:center}
+.lock>button em{font-style:normal;font-weight:700;background:#fff;color:#17181a;border-radius:6px;padding:4px 12px}
+@keyframes fog{from{filter:blur(4px);transform:scale(1.02)}to{filter:blur(9px) saturate(1.5);transform:scale(1.12)}}
+#map{position:relative;overflow:hidden;background:light-dark(#eeeeea,#202226)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#top{touch-action:none;cursor:grab}#top.hit{cursor:pointer}#top.aim{cursor:crosshair}
+#find{position:absolute;left:14px;top:14px;width:min(400px,calc(100% - 28px));z-index:3}
+.bar{display:flex;background:var(--field);border-radius:10px;box-shadow:0 2px 10px #0004}
+#q{flex:1;border:0;background:none;padding:0 14px;height:50px;font-size:16px;border-radius:10px}
+.bar button{background:none;width:48px;display:grid;place-items:center;border-radius:10px}
+#aim[aria-pressed=true]{background:var(--c);color:var(--on)}
+#sug{list-style:none;margin:6px 0 0;padding:6px;background:var(--field);border-radius:10px;box-shadow:0 4px 16px #0005;max-height:290px;overflow:auto}
+#sug li{padding:10px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+#sug li[aria-selected=true],#sug li:hover{background:var(--c);color:var(--on)}
+#sug small{font-size:14px;flex:none}
+#say{margin:8px 0 0;display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px 12px;background:var(--field);border-radius:8px;padding:2px 12px;box-shadow:0 2px 8px #0003;font-size:15px;min-height:36px}
+#near{background:none;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#zoom{position:absolute;right:14px;bottom:14px;display:grid;background:var(--field);border-radius:10px;box-shadow:0 2px 10px #0004;z-index:2}
+#zoom button{width:46px;background:none;font-size:24px;line-height:1}
+#card{position:absolute;left:14px;bottom:14px;width:min(400px,calc(100% - 88px));background:var(--field);border-radius:12px;box-shadow:0 6px 26px #0006;overflow:hidden;z-index:4;animation:up .25s}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+#card .cap{background:var(--c);color:var(--on);padding:10px 56px 10px 16px;position:relative}
+#card .cap b{font:400 18px/1.2 var(--big);display:block}
+#x{position:absolute;right:4px;top:6px;width:44px;background:none;font-size:26px;line-height:1}
+#card .in{padding:12px 16px 14px}
+#card p{margin:0}
+#left{font:400 clamp(38px,5vw,52px)/1.1 var(--big);font-variant-numeric:tabular-nums;margin:2px 0;display:block}
+#card dl{margin:10px 0 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+dt{color:var(--soft)}dd{margin:0}
+.act{display:flex;gap:8px;flex-wrap:wrap}
+.act button{flex:1 1 130px;border-radius:8px;padding:0 12px;font-weight:700;background:var(--c);color:var(--on)}
+.act button+button{background:none;color:inherit;box-shadow:inset 0 0 0 2px var(--line)}
+footer{font-size:13px;line-height:1.35;color:var(--soft);padding:7px 24px;border-top:1px solid var(--line)}
+footer a{color:inherit}
+#tip{position:fixed;z-index:9;width:270px;background:#17181a;color:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 8px 30px #0008;animation:up .18s}
+#tip p{margin:0 0 10px;line-height:1.35}#tip button{width:100%;background:#ffd400;color:#17181a;border-radius:8px;font-weight:700}
+dialog{border:0;border-radius:16px;padding:0;width:min(470px,calc(100% - 32px));max-height:calc(100% - 32px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+dialog .cap{background:#ffd400;color:#17181a;padding:22px 24px}
+dialog h2{font:400 30px/1.05 var(--big)}dialog .cap p{margin:6px 0 0}
+dialog .in{padding:18px 24px 24px}dialog ul{margin:0 0 16px;padding-left:20px}dialog li{margin:5px 0}
+dialog .act button{background:#17181a;color:#fff}:root[data-theme=dark] dialog .act button:first-child{background:#ffd400;color:#17181a}
+dialog .act button+button{background:none;color:inherit}
+.ad{position:absolute;inset:0;z-index:6;background:linear-gradient(#8fd3f5,#d9f1fb 72%,#7d8a5a 72%);display:grid;place-items:center;align-content:center;padding:16px;color:#17181a;overflow:auto}
+.ad>div{background:#fff;border:10px solid #3b3f45;border-radius:4px;padding:clamp(18px,4vw,44px);text-align:center;width:min(620px,100%);position:relative;box-shadow:0 14px 0 -4px #0002}
+.ad>div::before,.ad>div::after{content:"";position:absolute;top:calc(100% + 10px);width:18px;height:50vh;background:#3b3f45;left:22%}.ad>div::after{left:auto;right:22%}
+.ad b{font:400 clamp(28px,5vw,54px)/1.05 var(--big);display:block}.ad p{margin:14px 0 18px}
+.ad .act{justify-content:center}.ad .act button{background:#17181a;color:#fff;flex:0 1 210px}.ad .act button:disabled{background:#d6d6d2;color:#45474c;cursor:wait}.ad .act button+button{background:none;color:#17181a;box-shadow:inset 0 0 0 2px #17181a}
+.ad :focus-visible{outline-color:#17181a}
+#fly{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+#fly span{position:absolute;left:0;white-space:nowrap;background:#ffd400;color:#17181a;font:400 16px/1 var(--big);padding:8px 14px;border-radius:4px;opacity:.93;animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-110%) rotate(var(--a))}to{transform:translateX(100vw) rotate(var(--a))}}
+header .go{display:flex;gap:8px;margin-left:auto;flex:none}
+header .go button{background:var(--on);color:var(--c);border-radius:8px;padding:0 16px;font-weight:700}
+#fr span:not(:empty){background:#17181a;color:#fff;border-radius:99px;padding:1px 8px;margin-left:6px;font-size:14px}
+.seg{display:inline-flex;background:var(--field);border-radius:10px;box-shadow:0 2px 8px #0003;margin-top:8px;padding:4px;vertical-align:top;margin-right:8px}
+.seg button,.pct button{background:none;border-radius:7px;padding:0 14px;font-weight:700;min-height:40px}
+.seg button[aria-pressed=true],.pct button[aria-pressed=true]{background:var(--c);color:var(--on)}
+form{margin:0}form label{display:block;font-size:15px;font-weight:500}
+form input{width:100%;height:46px;border:2px solid var(--line);border-radius:8px;background:var(--field);padding:0 12px;font-size:16px;margin-top:4px}
+.pct{display:flex;gap:4px;margin:8px 0}.pct button{flex:1;box-shadow:inset 0 0 0 2px var(--line);padding:0 6px}
+.main{background:var(--c);color:var(--on);border-radius:8px;font-weight:700;width:100%;padding:0 14px}
+#game{list-style:none;margin:0 0 12px;padding:0;max-height:170px;overflow:auto;display:grid;gap:10px}
+#game:empty{display:none}
+.mini{background:none;padding:0;margin-right:16px;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+#fridge{margin:0 0 0 auto;height:100%;max-height:100%;width:min(430px,100%);border-radius:0;background:light-dark(#e3f3fa,#14252e)}
+#fridge[open]{display:flex;flex-direction:column;animation:slide .25s}@keyframes slide{from{transform:translateX(100%)}}
+#fridge .cap{background:#0f6f9c;color:#fff;padding:16px 64px 16px 20px;position:relative}#fridge .cap p{margin:4px 0 0}
+#fx{position:absolute;right:10px;top:10px;width:44px;background:none;font-size:28px;line-height:1}
+#fform{padding:14px 20px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;background:light-dark(#fff,#1b313c)}
+#fform .main{grid-column:1/-1;--c:#0f6f9c;--on:#fff}
+#shelf{list-style:none;margin:0;padding:14px 20px;overflow:auto;flex:1;display:grid;gap:10px;align-content:start}
+#shelf li{background:light-dark(#fff,#1b313c);border-radius:10px;padding:10px 14px 4px;overflow-wrap:anywhere;margin:0}
+#shelf li.soon{background:light-dark(#ffe27a,#6a5200)}#shelf li.bad{background:light-dark(#ffc2b5,#7a2517)}
+#shelf b,#game b{display:block;overflow-wrap:anywhere}#shelf .no{background:none;padding:0}
+#fst{margin:0;padding:10px 20px;font-size:14px}
+@media(max-width:860px){#find:has(~#card:not([hidden])) #say{display:none}header{padding:12px 16px;flex-wrap:wrap}header p{order:3;flex:1 0 100%;max-width:none;font-size:15px}footer{padding:7px 16px}.net b{font-size:16px}.net i{width:36px;height:36px;line-height:36px;font-size:15px}.net{gap:9px;padding:10px}}
+@media(max-width:640px){
+main{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
+h1{font-size:20px;flex:1;min-width:0}header{padding:8px 16px;gap:2px 12px}header p,#pro span{display:none}header .go button{padding:0 10px;font-size:15px}.ad .act button{flex:1 1 200px}#card .in{padding:8px 16px 12px}#left{font-size:34px}
+nav{flex-direction:row;overflow-x:auto;padding:12px 16px;gap:10px;align-items:stretch}
+nav h2{display:none}nav section{flex:none}.list{grid-auto-flow:column;grid-auto-columns:186px}
+.net{min-height:58px;padding:8px 10px;gap:9px}.net small{display:none}.net b{font-size:16px}.net i{width:36px;height:36px;line-height:36px;font-size:15px}
+#card{left:8px;right:8px;bottom:8px;width:auto}#card dl{margin:6px 0 10px}#card~#zoom{bottom:14px}
+footer{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lock>span{filter:blur(6px)}#fly span{left:calc(var(--i)*22%)}}
+</style></head><body>
+<header><h1>Годен до вчера</h1><p>Шуточная карта: когда магазин у дома выносит просрочку</p><div class="go"><button id="fr">Холодильник<span id="fc"></span></button><button id="pro">Тариф ПРО</button></div></header>
+<main>
+<nav aria-label="Сети магазинов"><section><h2>Бесплатные сети</h2><div class="list" id="free" style="margin-top:8px"></div></section>
+<section id="paid"><h2>По подписке ПРО</h2><div class="list" id="prem" style="margin-top:8px"></div></section></nav>
+<div id="map"><canvas id="base"></canvas><canvas id="top" tabindex="0" role="img" aria-label="Карта Москвы с магазинами выбранной сети"></canvas>
+<div id="find"><div class="bar"><input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="sug" aria-label="Район, метро, улица или координаты" placeholder="Район, метро или улица" autocomplete="off" enterkeyhint="search">
+<button id="aim" aria-pressed="false" title="Поставить себя на карту" aria-label="Поставить себя на карту"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button></div>
+<ul id="sug" role="listbox" hidden></ul><div class="seg" role="group" aria-label="Режим карты"><button data-mode="util" aria-pressed="true">Утилизация</button><button data-mode="hunt" aria-pressed="false">Охота</button></div><div id="say"><span id="msg" role="status">Раскатываем карту…</span><button id="near" hidden>Ближайший ко мне</button></div></div>
+<section id="card" aria-label="Выбранный магазин" hidden><div class="cap"><b id="cn"></b><span id="ca"></span><button id="x" aria-label="Закрыть">×</button></div>
+<div class="in" id="util"><p id="cl">До следующей утилизации</p><strong id="left"></strong><p id="when"></p>
+<dl><dt>На вынос</dt><dd id="junk"></dd><dt>На дверях</dt><dd id="guard"></dd><dt>Мусоровоз</dt><dd id="eta"></dd></dl>
+<div class="act"><button id="honk">Посигналить</button><button id="next">Другой рядом</button></div></div>
+<div class="in" id="hunt" hidden><ul id="game"></ul><form id="hform"><label>Кого заметили?<input id="hn" maxlength="40" placeholder="Например, йогурт" autocomplete="off"></label>
+<div class="pct" role="group" aria-label="Размер уценки"><button type="button" data-p="20">−20%</button><button type="button" data-p="30">−30%</button><button type="button" data-p="50" aria-pressed="true">−50%</button><button type="button" data-p="70">−70%</button></div><button class="main">Отметить уценку</button></form></div></section>
+<div class="ad" id="ad" role="dialog" aria-label="Реклама" hidden><div><b>Тут могла быть ваша реклама</b><p id="adp">Но её нет, поэтому сейчас будет карта.</p><div class="act"><button id="adgo" disabled>Карта через 3</button><button id="adpro">Убрать рекламу</button></div></div></div>
+<div id="zoom"><button id="zi" aria-label="Приблизить">+</button><button id="zo" aria-label="Отдалить">−</button></div></div>
+</main>
+<footer>Магазины, расписание и мусоровозы выдуманы, с настоящими сетями сайт не связан. Просрочку есть не надо. Карта: © <a href="https://www.openstreetmap.org/copyright">участники OpenStreetMap</a>, Overture Maps.</footer>
+<div id="fly" aria-hidden="true"></div>
+<dialog id="fridge" aria-labelledby="fh"><div class="cap"><h2 id="fh">Холодильник</h2><p id="fp"></p><button id="fx" aria-label="Закрыть холодильник">×</button></div>
+<form id="fform"><label>Продукт<input id="fn" maxlength="40" placeholder="Сметана" autocomplete="off"></label><label>Годен до<input id="fd" type="date"></label><button class="main" id="fadd">Положить на полку</button></form>
+<ul id="shelf"></ul><p id="fst" role="status"></p></dialog>
+<div id="tip" role="dialog" aria-label="Нужен тариф ПРО" hidden><p id="tt"></p><button id="tb">Перейти на тариф ПРО</button></div>
+<dialog id="dlg" aria-labelledby="dh"><div class="cap"><h2 id="dh">Тариф «ПРОсрочка»</h2><p id="dp"></p></div><div class="in"><ul>
+<li>Просрочка премиум-класса: пармезан с благородной плесенью и с обычной</li><li>Трюфель, который уже сам себя нашёл</li><li>Мусоровоз сигналит вам лично и на «вы»</li><li>Три сети без размытия</li><li>Без рекламы, которой и так нет</li></ul>
+<div class="act"><button id="buy"></button><button id="no">Закрыть</button></div></div></dialog>
+<script>{let p=0;try{p=localStorage.getItem('gdv:pro')==='true'}catch{}if(!p)document.getElementById('ad').hidden=false}</script>
+<script src="map.js"></script>
+<script>
+{
+// ───── Сети. Чтобы заменить сеть, поменяйте её строку: имя, знак на метке, цвета, шутку. n — сколько магазинов на район.
+const NETS=[
+ {id:'pyat', name:'Пятнёрочка', sign:'5−', c:'#e2231a', on:'#fff', g:'#0a8a3c', gi:'#fff', n:6, joke:'Пятна на бананах бесплатно'},
+ {id:'chih', name:'Чихик', sign:'Ч', c:'#ffd400', on:'#17181a', g:'#17181a', gi:'#ffd400', n:3, joke:'На срок годности чихали'},
+ {id:'perek', name:'Перекисток', sign:'П', c:'#00713a', on:'#fff', g:'#f58220', gi:'#17181a', n:3, joke:'Кефир уже определился'},
+ {id:'zagnit', name:'Загнит', sign:'З', c:'#c4001f', on:'#fff', g:'#fff', gi:'#c4001f', n:5, joke:'Притягивает мух'}, // пародия на «Магнит»
+ {id:'azbuka', name:'Азбука укуса', sign:'А', c:'#00573d', on:'#fff', g:'#fff', gi:'#00573d', n:2, pro:1, joke:'Устрицы вышли сами'},
+ {id:'vkus', name:'ВкусСгнил', sign:'В', c:'#78b41e', on:'#17181a', g:'#17181a', gi:'#a6e04a', n:3, pro:1, joke:'Без консервантов, и это видно'},
+ {id:'globus', name:'Глобус Гурмыш', sign:'Г', c:'#26231f', on:'#f0cf83', g:'#f0cf83', gi:'#26231f', n:1, pro:1, joke:'Фуа-гра в отставке'},
+];
+const JUNK=['14 йогуртов с характером','сырники, помнящие лето','полбатона философии','салат «Вчерашний цезарь»','8 бананов цвета ночи','кефир, перешедший в сыр','сосиски на пенсии','торт «Прощальный»','хумус, который всё понял','творог повышенной зрелости','курица-гриль, вторая смена','авокадо: было рано, стало поздно'];
+const GUARD=['Валера, делает вид, что не видит','баба Нюра, видит всё','кот Утиль, берёт колбасой','Семёныч, спит с 2014 года','никого, но камера обижается','стажёр Глеб, сам голодный'];
+const CREW=['Зина','Борис Контейнерович','Мятая Молния'];
+const BEEP=['Би-бип!','Дорогу йогуртам!','Везу деликатесы','Пахнет премией','Не сигналь, я нежный','Контейнер, я дома!','Это не я, это сыр'];
+
+const $=i=>document.getElementById(i),store={get(k){try{return JSON.parse(localStorage.getItem('gdv:'+k))}catch{return null}},set(k,v){try{localStorage.setItem('gdv:'+k,JSON.stringify(v))}catch{}}};
+let pro=!!store.get('pro'),net=NETS.find(n=>n.id===store.get('net')&&(!n.pro||pro))||NETS[0];
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const num=(n,a,b,c)=>n+' '+(n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c);
+
+// ───── Список сетей
+const tile=n=>`<i>${n.sign}</i><span><b>${n.name}</b><small>${n.joke}</small></span>`;
+const col=n=>`--c:${n.c};--on:${n.on};--g:${n.g};--gi:${n.gi}`;
+const btn=n=>`<button class="net" data-n="${n.id}" style="${col(n)}" aria-pressed="${n===net}">${tile(n)}</button>`;
+function nets(){
+ $('free').innerHTML=NETS.filter(n=>!n.pro).map(btn).join('');
+ $('prem').innerHTML=NETS.filter(n=>n.pro).map(n=>pro?btn(n):`<div class="lock"><span aria-hidden="true"><span class="net" style="${col(n)}">${tile(n)}</span></span><button data-lock="${n.id}" aria-label="${n.name}, только на тарифе ПРО"><em>ПРО</em></button></div>`).join('');
+ document.documentElement.style.setProperty('--c',net.c);document.documentElement.style.setProperty('--on',net.on);
+ $('pro').innerHTML=`<span>${pro?'Вы на':'Тариф'} </span>ПРО`;
+}
+nets();
+// ───── ПРО: подсказка и окно
+let tipT,tipFor;
+function tip(b){clearTimeout(tipT);if(tipFor===b&&!$('tip').hidden)return;tipFor=b;const n=NETS.find(n=>n.id===b.dataset.lock),t=$('tip'),r=b.getBoundingClientRect();
+ $('tt').textContent=`«${n.name}» видно только на тарифе ПРО. Элитная просрочка требует элитного доступа.`;t.hidden=false;
+ const side=innerWidth>640,h=t.offsetHeight;
+ t.style.left=Math.max(8,Math.min(innerWidth-278,side?r.right+6:r.left+r.width/2-135))+'px';t.style.top=Math.max(8,Math.min(innerHeight-h-8,side?r.top+r.height/2-h/2:r.bottom+6))+'px'}
+const untip=()=>{clearTimeout(tipT);tipT=setTimeout(()=>{$('tip').hidden=true;tipFor=null},220)};
+$('prem').addEventListener('pointerover',e=>{const b=e.target.closest('[data-lock]');b&&tip(b)});
+$('prem').addEventListener('pointerout',e=>{if(e.pointerType==='mouse')untip()});
+$('prem').addEventListener('focusin',e=>{const b=e.target.closest('[data-lock]');b&&tip(b)});
+$('tip').addEventListener('pointerenter',()=>clearTimeout(tipT));$('tip').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')untip()});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#tip,[data-lock]')){$('tip').hidden=true;tipFor=null}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('tip').hidden=true;tipFor=null}
+ if(e.key==='Tab'&&!e.shiftKey&&tipFor&&document.activeElement===tipFor&&!$('tip').hidden){e.preventDefault();$('tb').focus()}});
+function offer(){$('tip').hidden=true;tipFor=null;$('dp').textContent=pro?'Уже подключён. Вы человек со вкусом и без обоняния.':'0 ₽ в месяц. Оплата честным словом, карту не спрашиваем.';$('buy').textContent=pro?'Вернуться к народу':'Дать честное слово';$('dlg').showModal()}
+$('pro').onclick=$('tb').onclick=offer;$('no').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+
+// ───── Реклама, которой нет
+let adT;
+function ad(){clearInterval(adT);if(pro){$('ad').hidden=true;return}
+ let k=3;const b=$('adgo');b.disabled=true;$('adp').textContent=`«${net.name}» показывает карту бесплатно. Рекламодатель пока не нашёлся.`;b.textContent='Карта через 3';$('ad').hidden=false;
+ adT=setInterval(()=>{if(--k)b.textContent='Карта через '+k;else{clearInterval(adT);b.disabled=false;b.textContent='Открыть карту'}},1000)}
+$('adgo').onclick=()=>{$('ad').hidden=true};$('adpro').onclick=offer;
+const strips=()=>{$('fly').innerHTML=pro?'':[[9,34,-3,2],[31,46,2,19],[52,39,-2,30],[72,52,3,8],[89,42,-2,25]].map(([t,d,a,w],i)=>`<span style="top:${t}%;--a:${a}deg;--i:${i};animation-duration:${d}s;animation-delay:-${w}s">Тут могла быть ваша реклама</span>`).join('')};
+strips();ad();
+
+// ───── Списки пользователя: сразу в браузер, а если страница открыта в claude.ai с правом записи, то и в аккаунт
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function keep(name,changed){const L={items:(store.get(name)||[]).filter(i=>i&&i.id),gone:store.get(name+'-gone')||[],col:null,ok:false};let busy=false;
+ const save=()=>{store.set(name,L.items);store.set(name+'-gone',L.gone);changed()};
+ async function push(){if(!L.col||busy)return;busy=true;
+  try{for(;;){const g=L.gone[0],i=g===undefined&&L.items.find(i=>!i.s);if(g!==undefined){await L.col.doc(g).delete();L.gone=L.gone.filter(x=>x!==g)}
+    else if(i){const{s,...d}=i;await L.col.doc(i.id).set(d);L.items=L.items.map(x=>x===i?{...i,s:1}:x)}else break;save()}L.ok=true}catch(e){L.ok=false}
+  busy=false;changed()}
+ L.put=o=>{const i={...o,id:o.id||uid(),s:0};L.items=L.items.some(x=>x.id===i.id)?L.items.map(x=>x.id===i.id?i:x):[...L.items,i];save();push()};
+ L.del=id=>{L.items=L.items.filter(x=>x.id!==id);L.gone.push(id);save();push()};
+ L.link=col=>{col.onSnapshot(q=>{if(q.metadata.fromCache)return;const R=new Map(q.docs.map(d=>[d.id,d.data()]));
+   const mine=L.items.filter(i=>!i.s),ids=new Set(mine.map(i=>i.id));
+   L.items=[...mine,...[...R].filter(([id])=>!ids.has(id)&&!L.gone.includes(id)).map(([id,d])=>({...d,id,s:1}))];L.col=col;L.ok=true;save();push()},()=>{L.ok=false;L.col=null;changed()})};
+ return L}
+const cloud=async()=>{try{const[db,u]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]),id=db&&await u?.id();if(!id)return;for(const[n,l]of[['fridge',food],['hunt',game]])l.link(db.collection('data/users/'+id+'/lists/'+n))}catch{}};
+
+// ───── Холодильник
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,plus=n=>{const d=new Date;d.setDate(d.getDate()+n);return ymd(d)};
+const leftD=s=>{const[a,b,c]=String(s).split('-').map(Number),n=new Date;return Math.round((new Date(a,b-1,c)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+const MOOD={ok:['ведёт себя спокойно','медитирует за кефиром','строит планы на выходные','смотрит на соседей свысока'],mid:['начинает нервничать','гуглит слово «плесень»','просится на бутерброд'],soon:['пишет завещание','прощается с полкой','звонит родственникам'],last:['просит последнее желание: ужин','собирает вещи']};
+const mood=i=>{const d=leftD(i.till),p=l=>l[hash(i.id)%l.length],days=num(Math.abs(d),'день','дня','дней');return d<0?['bad',`годен до вчера, просрочка ${days}. Есть уже не надо`]:d===0?['soon',p(MOOD.last)+', сегодня последний день']:d<3?['soon',p(MOOD.soon)+', осталось '+days]:d<6?['mid',p(MOOD.mid)+', осталось '+days]:['ok',p(MOOD.ok)+', осталось '+days]};
+let editing=null,undo=null,cheer='';
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e},act=(x,f)=>{const b=el('button',x,'mini');b.type='button';b.onclick=f;return b};
+function shelf(){const l=food.items.filter(i=>!Number.isNaN(leftD(i.till))).sort((a,b)=>leftD(a.till)-leftD(b.till)),n=l.filter(i=>leftD(i.till)<3).length;$('fc').textContent=n||'';
+ $('fr').setAttribute('aria-label','Холодильник'+(n?', паникуют: '+n:''));
+ $('fp').textContent=!l.length?'Пусто. Даже мышь повесилась и испортилась.':n?`Паникуют: ${n} из ${l.length}`:'На полках спокойно';
+ $('shelf').replaceChildren(...l.map(i=>{const[c,t]=mood(i),e=el('li','',c);e.append(el('b',i.name),el('span',t));const a=el('div');
+  a.append(act(leftD(i.till)<0?'Вызвать мусоровоз':'Съедено',()=>{undo=i;food.del(i.id);if(leftD(i.till)<0&&window.garbage){$('fridge').close();window.garbage(i.name)}else{cheer=`Спасено: ${i.name}. Мусоровоз уехал ни с чем.`;shelf()}}),
+   act('Изменить',()=>{editing=i.id;$('fn').value=i.name;$('fd').value=i.till;$('fadd').textContent='Сохранить';$('fn').focus()}),act('Убрать',()=>{undo=i;cheer=`Убрано: ${i.name}.`;food.del(i.id)}));e.append(a);return e}));
+ const s=$('fst');s.replaceChildren();if(undo&&cheer)s.append(cheer+' ',act('Вернуть',()=>{const u=undo;undo=null;cheer='';food.gone=food.gone.filter(x=>x!==u.id);food.put({...u,id:uid()})}));else s.textContent=food.ok?'Полки сохраняются в вашем аккаунте.':'Полки сохраняются только в этом браузере.'}
+const food=keep('fridge',()=>shelf()),game=keep('hunt',()=>window.trophies?.());
+$('fd').value=plus(3);shelf();
+$('fr').onclick=()=>{undo=null;cheer='';shelf();$('fridge').showModal()};$('fx').onclick=()=>$('fridge').close();$('fridge').onclick=e=>{if(e.target===$('fridge'))$('fridge').close()};
+$('fform').onsubmit=e=>{e.preventDefault();const name=$('fn').value.trim(),till=$('fd').value;if(!name||!till){(name?$('fd'):$('fn')).focus();$('fst').textContent=name?'Укажите, до какого числа годен.':'Напишите, что кладёте.';return}
+ undo=null;cheer='';food.put({...(editing?{id:editing}:{}),name,till});editing=null;$('fadd').textContent='Положить на полку';$('fn').value='';$('fd').value=plus(3);$('fn').focus()};
+setInterval(()=>{if(!$('fridge').open)shelf()},6e4);
+
+if(!window.MAP)$('msg').textContent='Карта не загрузилась. Обновите страницу.';
+else{
+// ───── Карта: всё в метрах, x на восток, y на юг
+const M=window.MAP,KX=.6267,KY=1.1132,W=M.w*KX,H=M.h*KY;
+const dec=s=>{const o=[];let i=0,x=0,y=0;const rd=()=>{let r=0,k=0,b;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<k;k+=5}while(b>31);return r&1?~(r>>1):r>>1};while(i<s.length){x+=rd();y+=rd();o.push(x*KX,H-y*KY)}return o};
+const box=p=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<p.length;i+=2){a=Math.min(a,p[i]);c=Math.max(c,p[i]);b=Math.min(b,p[i+1]);d=Math.max(d,p[i+1])}return[a,b,c,d]};
+const trace=(P,p)=>{P.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)P.lineTo(p[i],p[i+1])};
+const areas=l=>l.map(rs=>{const r=rs.map(dec),P=new Path2D;r.forEach(p=>{trace(P,p);P.closePath()});return{P,b:box(r[0])}});
+const water=areas(M.water),green=areas(M.green),built=areas(M.built);
+// Дороги по клеткам, плюс граф для мусоровозов
+const CELL=2500,cells=new Map,nodes=[],nid=new Map,edges=[];
+const node=(x,y)=>{const k=x*1e6+y;let n=nid.get(k);if(n===undefined){n=nodes.length;nid.set(k,n);nodes.push({x,y,e:[]})}return n};
+for(const[t,nm,s]of M.roads){const p=dec(s),c=t%10,L=p.length;let len=0;for(let i=2;i<L;i+=2)len+=Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1]);
+ const e={p,c,nm:M.names[nm],len,a:node(p[0],p[1]),z:node(p[L-2],p[L-1]),link:t%20>=10,b:box(p)};nodes[e.a].e.push(e);nodes[e.z].e.push(e);edges.push(e);
+ const k=(e.b[0]/CELL|0)+'_'+(e.b[1]/CELL|0);let q=cells.get(k);if(!q)cells.set(k,q={b:[1e9,1e9,-1e9,-1e9],P:[],E:[]});
+ (q.P[c]||=new Path2D);trace(q.P[c],p);q.E.push(e);q.b=[Math.min(q.b[0],e.b[0]),Math.min(q.b[1],e.b[1]),Math.max(q.b[2],e.b[2]),Math.max(q.b[3],e.b[3])]}
+const inside=(r,x,y)=>{let c=false;for(let i=0,j=r.length-2;i<r.length;j=i,i+=2)if(r[i+1]>y!==r[j+1]>y&&x<(r[j]-r[i])*(y-r[i+1])/(r[j+1]-r[i+1])+r[i])c=!c;return c};
+const dist=M.districts.map(([name,x,y,rs])=>{const r=rs.map(dec),P=new Path2D;r.forEach(p=>{trace(P,p);P.closePath()});const bs=r.map(box);
+ return{name,x:x*KX,y:H-y*KY,r,P,b:[Math.min(...bs.map(b=>b[0])),Math.min(...bs.map(b=>b[1])),Math.max(...bs.map(b=>b[2])),Math.max(...bs.map(b=>b[3]))],has(x,y){return x>=this.b[0]&&x<=this.b[2]&&y>=this.b[1]&&y<=this.b[3]&&r.some(p=>inside(p,x,y))}}});
+// Магазины: выдуманы, но стоят на настоящих перекрёстках и всегда на одних и тех же местах
+nodes.forEach((n,i)=>{n.i=i});
+const good=nodes.filter(n=>n.e.length>2&&n.e.some(e=>e.nm&&e.c>0));
+for(const d of dist)d.good=good.filter(n=>d.has(n.x,n.y));
+const cache={};
+function shops(n){return cache[n.id]||=dist.flatMap(d=>{const R=rng(hash(n.id+d.name)),out=[],k=n.n===1?+(R()<.35):Math.max(1,Math.round(n.n*(.6+R()*.8)));
+ for(let t=0;t<k*12&&out.length<k&&d.good.length;t++){const p=d.good[R()*d.good.length|0];if(out.some(o=>Math.hypot(o.x-p.x,o.y-p.y)<240))continue;
+  const e=p.e.find(e=>e.nm&&e.c>0),times=[7+R()*3,13+R()*3,20.5+R()*3].map(h=>Math.round(h*12)*5);
+  const j=[...JUNK].sort(()=>R()-.5).slice(0,2);
+  out.push({x:p.x,y:p.y,node:p.i,net:n,d,addr:e.nm+', '+(1+R()*88|0)+(R()<.25?'А':''),times,junk:j.join(', '),guard:GUARD[R()*GUARD.length|0]})}
+ return out})}
+
+// ───── Вид и рисование
+const top=$('top'),base=$('base'),T=top.getContext('2d'),B=base.getContext('2d'),off=document.createElement('canvas'),O=off.getContext('2d');
+const v={x:W/2,y:H/2,m:12};let mode='util',w=0,h=0,dpr=1,painted=null,dirty=true,late=0,sel=null,area=null,me=null,fly=null;
+const DAY={land:'#eeeeea',built:'#e4e2dc',green:'#cfe5bd',water:'#a5d3ea',road:['#f7bf5b','#fbd98d','#fff','#fff','#fff'],edge:['#cf8f2c','#d8ac55','#bdbab2','#c9c6bf','#d5d2cb'],txt:'#33353a',halo:'#ffffffd9',dim:'#5d6068'};
+const NIGHT={land:'#202226',built:'#292b30',green:'#25392a',water:'#1b3f55',road:['#a87324','#80622f','#565960','#484b52','#3f4248'],edge:['#1a1b1e','#1a1b1e','#1a1b1e','#1a1b1e','#1a1b1e'],txt:'#eceae4',halo:'#17181bd9',dim:'#a9acb3'};
+let C=DAY;const theme=()=>{const t=document.documentElement.dataset.theme;C=(t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?NIGHT:DAY;painted=null;dirty=true};
+const wmo=new MutationObserver(theme);wmo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);theme();
+const PAD=.25,RW=[[13,3.2],[11,2.6],[9,2],[7,1.3],[5,.8]];
+function paint(){ // подложка с запасом по краям
+ const s=dpr/v.m,ox=w*PAD,oy=h*PAD;O.setTransform(1,0,0,1,0,0);O.fillStyle=C.land;O.fillRect(0,0,off.width,off.height);
+ const l=v.x-(w/2+ox)*v.m,t=v.y-(h/2+oy)*v.m,r=2*v.x-l,b=2*v.y-t,see=q=>q[0]<r&&q[2]>l&&q[1]<b&&q[3]>t;
+ O.setTransform(s,0,0,s,-l*s,-t*s);
+ for(const[a,c]of[[built,C.built],[green,C.green],[water,C.water]]){O.fillStyle=c;for(const p of a)if(see(p.b)&&(p.b[2]-p.b[0])>v.m*2)O.fill(p.P,'evenodd')}
+ const max=v.m>16?2:v.m>9?3:4,vis=[...cells.values()].filter(q=>see(q.b));O.lineCap=O.lineJoin='round';
+ const wd=c=>Math.max(RW[c][0],RW[c][1]*v.m*(v.m>9?.7:1));
+ if(v.m<9)for(let c=max;c>=0;c--){O.strokeStyle=C.edge[c];O.lineWidth=wd(c)+1.6*v.m;for(const q of vis)q.P[c]&&O.stroke(q.P[c])}
+ for(let c=max;c>=0;c--){O.strokeStyle=C.road[c];O.lineWidth=wd(c);for(const q of vis)q.P[c]&&O.stroke(q.P[c])}
+ // подписи
+ O.setTransform(dpr,0,0,dpr,0,0);const used=[],free=(x,y,a,b)=>{if(used.some(u=>Math.abs(u[0]-x)<u[2]+a&&Math.abs(u[1]-y)<u[3]+b))return false;used.push([x,y,a,b]);return true};
+ const put=(s,x,y,f,c)=>{O.font=f;O.lineWidth=4;O.lineJoin='round';O.strokeStyle=C.halo;O.fillStyle=c;O.strokeText(s,x,y);O.fillText(s,x,y)};
+ O.textAlign='center';O.textBaseline='middle';const X=x=>(x-l)/v.m,Y=y=>(y-t)/v.m;
+ if(v.m>7&&v.m<45)for(const d of dist){if(!see(d.b))continue;const f='700 14px "Golos Text",sans-serif';O.font=f;const a=O.measureText(d.name).width/2+6;if(free(X(d.x),Y(d.y),a,10))put(d.name,X(d.x),Y(d.y),f,C.dim)}
+ if(v.m<11)for(const[n,x,y]of M.metro){const a=X(x*KX),b=Y(H-y*KY);if(a<0||b<0||a>w*1.5||b>h*1.5)continue;const f='500 13px "Golos Text",sans-serif';O.font=f;const k=O.measureText(n).width;if(!free(a+k/2,b,k/2+14,10))continue;
+  O.fillStyle='#d5202c';O.beginPath();O.arc(a,b,8,0,7);O.fill();O.fillStyle='#fff';O.font='700 11px "Golos Text",sans-serif';O.fillText('М',a,b+.5);O.textAlign='left';put(n,a+12,b,f,C.txt);O.textAlign='center'}
+ if(v.m<4.5){const seen={};for(let c=0;c<=(v.m<2.6?4:3);c++)for(const q of vis)for(const e of q.E){if(e.c!==c||!e.nm||e.link||!see(e.b)||e.len/v.m<46)continue;const p=e.p;let g=e.len/2,i=2;for(;i<p.length-2;i+=2){const d=Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1]);if(d>g)break;g-=d}
+  const d=Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1])||1,x=X(p[i-2]+(p[i]-p[i-2])*g/d),y=Y(p[i-1]+(p[i+1]-p[i-1])*g/d);let an=Math.atan2(p[i+1]-p[i-1],p[i]-p[i-2]);if(Math.abs(an)>Math.PI/2)an+=Math.PI;
+  const s=seen[e.nm]||=[];if(s.some(o=>Math.hypot(o[0]-x,o[1]-y)<380))continue;const f='500 13px "Golos Text",sans-serif';O.font=f;const k=O.measureText(e.nm).width/2;if(k*2>e.len/v.m*2.2)continue;
+  if(!free(x,y,Math.abs(Math.cos(an))*k+8,Math.abs(Math.sin(an))*k+8))continue;s.push([x,y]);O.save();O.translate(x,y);O.rotate(an);put(e.nm,0,0,f,C.txt);O.restore()}}
+ painted={x:v.x,y:v.y,m:v.m}}
+const sx=x=>(x-v.x)/v.m+w/2,sy=y=>(y-v.y)/v.m+h/2;
+function drawBase(now){
+ const same=painted&&painted.x===v.x&&painted.y===v.y&&painted.m===v.m;
+ if(!painted||(!same&&now-late>(fly?1e9:160))){paint();late=now}
+ const k=painted.m/v.m,W2=w*(1+2*PAD)*k,H2=h*(1+2*PAD)*k;B.setTransform(dpr,0,0,dpr,0,0);B.fillStyle=C.land;B.fillRect(0,0,w,h);
+ B.drawImage(off,sx(painted.x)-W2/2,sy(painted.y)-H2/2,W2,H2);
+ dirty=!(painted.x===v.x&&painted.y===v.y&&painted.m===v.m)}
+function pin(s,big){const x=sx(s.x),y=sy(s.y);if(x<-40||y<-10||x>w+40||y>h+70)return;const n=s.net;
+ if(v.m>13&&!big){T.fillStyle=n.c;T.strokeStyle=C===DAY?'#fff':'#17181a';T.lineWidth=1.5;T.beginPath();T.arc(x,y,5,0,7);T.fill();T.stroke();return}
+ const r=big?22:15;T.fillStyle='#0003';T.beginPath();T.ellipse(x,y,r*.5,r*.2,0,0,7);T.fill();
+ T.fillStyle=n.c;T.strokeStyle='#fff';T.lineWidth=2;T.beginPath();T.moveTo(x,y);T.bezierCurveTo(x-r*.4,y-r*.7,x-r,y-r*1.05,x-r,y-r*1.75);T.arc(x,y-r*1.75,r,Math.PI,0);T.bezierCurveTo(x+r,y-r*1.05,x+r*.4,y-r*.7,x,y);T.fill();T.stroke();
+ T.fillStyle=n.g;T.beginPath();T.arc(x,y-r*1.75,r*.72,0,7);T.fill();T.fillStyle=n.gi;T.font=`400 ${r*.78}px "Dela Gothic One","Arial Black",sans-serif`;T.textAlign='center';T.textBaseline='middle';T.fillText(n.sign,x,y-r*1.72)}
+function trophy(g){const x=sx(g.x),y=sy(g.y)-(at(g)?78:v.m>13?16:56);if(x<-50||y<-30||x>w+50||y>h+60)return;const s='−'+g.pct+'%';T.font='400 14px "Dela Gothic One","Arial Black",sans-serif';const k=T.measureText(s).width/2+9;
+ T.fillStyle='#ffd400';T.strokeStyle='#17181a';T.lineWidth=2;T.beginPath();T.roundRect(x-k,y-13,k*2,26,5);T.fill();T.stroke();T.fillStyle='#17181a';T.textAlign='center';T.textBaseline='middle';T.fillText(s,x,y+1)}
+function lorry(t,now){const x=sx(t.x),y=sy(t.y);if(x<-60||y<-60||x>w+60||y>h+60)return;const busy=t.stop>0;T.save();T.translate(x,y-(calm.matches?0:Math.abs(Math.sin(now/90+t.k))*(busy?2.2:1.1)));T.scale(t.dir*1.15,1.15);
+ T.fillStyle='#0003';T.beginPath();T.ellipse(0,1,26,4,0,0,7);T.fill();
+ T.lineWidth=1.6;T.strokeStyle='#17181a';T.lineJoin='round';
+ T.fillStyle='#f58220';T.beginPath();T.moveTo(-24,-5);T.lineTo(-26,-14);T.lineTo(-20,-25);T.lineTo(7,-25);T.lineTo(7,-5);T.closePath();T.fill();T.stroke();
+ T.fillStyle='#c95f0b';T.fillRect(-24,-9,30,3);T.strokeStyle='#a64c05';T.beginPath();for(const q of[-13,-6,1]){T.moveTo(q,-24);T.lineTo(q,-9)}T.stroke();T.strokeStyle='#17181a';
+ T.fillStyle=net.c;T.beginPath();T.moveTo(8,-5);T.lineTo(8,-21);T.lineTo(18,-21);T.lineTo(24,-13);T.lineTo(24,-5);T.closePath();T.fill();T.stroke();
+ T.fillStyle='#cfeefc';T.beginPath();T.moveTo(12,-18.5);T.lineTo(17,-18.5);T.lineTo(21,-13);T.lineTo(12,-13);T.closePath();T.fill();T.stroke();
+ T.fillStyle=now%600<300?'#ffd400':'#fff2a8';T.beginPath();T.arc(12,-23,2.6,0,7);T.fill();T.stroke();
+ for(const q of[-16,-8,16]){T.fillStyle='#17181a';T.beginPath();T.arc(q,-3.5,4.6,0,7);T.fill();T.fillStyle='#d9d9d5';T.beginPath();T.arc(q,-3.5,1.8,0,7);T.fill()}
+ T.restore();
+ if(t.till>now)bubble(t.say,x,y-38)}
+function bubble(s,x,y){T.font='700 14px "Golos Text",sans-serif';const k=T.measureText(s).width/2+10;x=Math.max(k+4,Math.min(w-k-4,x));T.fillStyle='#17181a';T.beginPath();T.roundRect(x-k,y-15,k*2,28,8);T.fill();T.beginPath();T.moveTo(x-6,y+12);T.lineTo(x+6,y+12);T.lineTo(x,y+19);T.fill();T.fillStyle='#fff';T.textAlign='center';T.textBaseline='middle';T.fillText(s,x,y)}
+
+// ───── Мусоровозы: кратчайшие пути по дорогам от выбранного магазина
+let trucks=[],tree=null;
+function routes(from){const D=new Map([[from,0]]),P=new Map,done=new Set,q=[[0,from]];
+ const push=i=>{q.push(i);let k=q.length-1;while(k){const p=k-1>>1;if(q[p][0]<=q[k][0])break;[q[p],q[k]]=[q[k],q[p]];k=p}};
+ const pop=()=>{const r=q[0],l=q.pop();if(q.length){q[0]=l;let k=0;for(;;){let c=2*k+1;if(c>=q.length)break;if(c+1<q.length&&q[c+1][0]<q[c][0])c++;if(q[k][0]<=q[c][0])break;[q[k],q[c]]=[q[c],q[k]];k=c}}return r};
+ while(q.length){const[d,n]=pop();if(done.has(n))continue;done.add(n);if(d>2600)break;for(const e of nodes[n].e){const o=e.a===n?e.z:e.a,k=d+e.len;if(k<(D.get(o)??1e9)){D.set(o,k);P.set(o,e);push([k,o])}}}
+ const far=[...done].filter(n=>D.get(n)>900&&D.get(n)<2300);return{P,from,far:far.length?far:[...done].filter(n=>n!==from)}}
+function path(n){const o=[];while(n!==tree.from){const e=tree.P.get(n),f=e.a===n,p=e.p;for(let i=0;i<p.length;i+=2){const j=f?i:p.length-2-i;o.push([p[j],p[j+1]])}n=f?e.z:e.a}return o}
+function leg(t,to){let p=path(tree.far[Math.random()*tree.far.length|0]);if(!to)p.reverse();t.p=p;t.i=0;t.f=0;t.to=to;t.rest=0;for(let i=1;i<p.length;i++)t.rest+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);[t.x,t.y]=p[0]}
+function send(s){tree=routes(s.node);trucks=!tree.far.length?[]:CREW.map((name,k)=>{const t={name,k,dir:1,stop:0,till:0};leg(t,true);move(t,t.rest*(.35+k*.2));return t})}
+function move(t,d){while(d>0&&t.i<t.p.length-1){const a=t.p[t.i],b=t.p[t.i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),r=L-t.f;if(Math.abs(b[0]-a[0])>2)t.dir=b[0]>a[0]?1:-1;if(d<r){t.f+=d;t.rest-=d;d=0;t.x=a[0]+(b[0]-a[0])*t.f/L;t.y=a[1]+(b[1]-a[1])*t.f/L}else{d-=r;t.rest-=r;t.i++;t.f=0;[t.x,t.y]=b}}}
+function drive(dt,now){for(const t of trucks){if(t.stop>0){t.stop-=dt;if(t.stop<=0)leg(t,false);continue}if(t.bye){trucks=[];tell();return}
+ move(t,dt*48*Math.min(6,Math.max(v.m,1.2)));if(t.i>=t.p.length-1){if(t.to){t.stop=3;t.say=t.cargo?'Забираю: '+t.cargo:'Грузим!';t.till=now+2900}else if(t.cargo)t.bye=1;else leg(t,true)}}}
+// Просрочка из холодильника: один мусоровоз приезжает к метке пользователя
+window.garbage=name=>{if(!me)return;close();tree=routes(good.reduce((b,n)=>Math.hypot(n.x-me.x,n.y-me.y)<Math.hypot(b.x-me.x,b.y-me.y)?n:b).i);if(!tree.far.length)return;const t={name:CREW[0],k:0,dir:1,stop:0,till:performance.now()+2500,say:'Еду!',cargo:name.length>22?name.slice(0,21)+'…':name};leg(t,true);const far=t.rest;move(t,far*(calm.matches?1:.55));trucks=[t];if(calm.matches){t.say='Забираю: '+t.cargo;t.till=performance.now()+6000}go(me.x,me.y,3);$('msg').textContent=`«${CREW[0]}» едет за вашей просрочкой: ${name}`};
+
+// ───── Цикл
+let last=0;
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+ if(fly){const k=Math.min(1,(now-fly.t)/fly.d),e=k<.5?4*k**3:1-((-2*k+2)**3)/2;v.x=fly.a.x+(fly.b.x-fly.a.x)*e;v.y=fly.a.y+(fly.b.y-fly.a.y)*e;v.m=fly.a.m*(fly.b.m/fly.a.m)**e;dirty=true;if(k===1){fly=null;late=0}}
+ if(w&&h){if(dirty)drawBase(now);if(trucks.length&&!calm.matches)drive(dt,now);
+ T.setTransform(dpr,0,0,dpr,0,0);T.clearRect(0,0,w,h);
+ if(area){const s=dpr/v.m;T.setTransform(s,0,0,s,dpr*w/2-v.x*s,dpr*h/2-v.y*s);T.strokeStyle=net.c;T.globalAlpha=.09;T.fillStyle=net.c;T.fill(area.P);T.globalAlpha=1;T.lineWidth=3*v.m;T.setLineDash([9*v.m,6*v.m]);T.stroke(area.P);T.setLineDash([]);T.setTransform(dpr,0,0,dpr,0,0)}
+ for(const s of shops(net))if(s!==sel)pin(s);
+ 
+ if(me){const x=sx(me.x),y=sy(me.y);T.fillStyle='#1769e0';T.strokeStyle='#fff';T.lineWidth=3;T.beginPath();T.arc(x,y,9,0,7);T.fill();T.stroke();T.fillStyle='#1769e02e';T.beginPath();T.arc(x,y,20+(calm.matches?0:4*Math.sin(now/400)),0,7);T.fill()}
+ if(sel)pin(sel,1);if(mode==='hunt')for(const g of game.items)if(g.net===net.id)trophy(g);[...trucks].sort((a,b)=>a.y-b.y).forEach(t=>lorry(t,now))}
+ requestAnimationFrame(frame)}
+const fit=()=>{const r=$('map').getBoundingClientRect();if(!r.width||!r.height)return;w=r.width;h=r.height;dpr=Math.min(2,devicePixelRatio||1);for(const c of[top,base]){c.width=w*dpr;c.height=h*dpr}off.width=w*dpr*(1+2*PAD);off.height=h*dpr*(1+2*PAD);painted=null;dirty=true};
+const mro=new ResizeObserver(fit);mro.observe($('map'));fit();document.fonts?.ready.then(()=>{painted=null;dirty=true});
+const clamp=()=>{v.m=Math.max(.7,Math.min(60,v.m));v.x=Math.max(0,Math.min(W,v.x));v.y=Math.max(0,Math.min(H,v.y));dirty=true};
+function go(x,y,m){const b={x,y,m};if(calm.matches){Object.assign(v,b);clamp();return}fly={a:{...v},b,t:performance.now(),d:650}}
+function zoom(k,px=w/2,py=h/2){fly=null;const x=v.x+(px-w/2)*v.m,y=v.y+(py-h/2)*v.m;v.m*=k;v.m=Math.max(.7,Math.min(60,v.m));v.x=x-(px-w/2)*v.m;v.y=y-(py-h/2)*v.m;clamp()}
+$('zi').onclick=()=>zoom(.6);$('zo').onclick=()=>zoom(1/.6);
+
+// ───── Мышь, пальцы, клавиши
+const ptr=new Map;let moved=0,pinch=0,aim=false;
+const pos=e=>{const r=top.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const truckAt=(x,y)=>trucks.find(t=>Math.abs(sx(t.x)-x)<32&&Math.abs(sy(t.y)-14-y)<22);
+function shopAt(x,y){let b=null,bd=v.m>13?16:24;for(const s of shops(net)){const d=Math.hypot(sx(s.x)-x,sy(s.y)-(v.m>13?0:24)-y);if(d<bd){bd=d;b=s}}return b}
+top.addEventListener('pointerdown',e=>{top.setPointerCapture(e.pointerId);if(!ptr.size)moved=0;ptr.set(e.pointerId,pos(e));fly=null;pinch=0;$('sug').hidden=true});
+top.addEventListener('pointermove',e=>{const p=pos(e),o=ptr.get(e.pointerId);if(!o){top.classList.toggle('hit',!!(truckAt(...p)||shopAt(...p)));return}
+ if(ptr.size===1){moved+=Math.hypot(p[0]-o[0],p[1]-o[1]);if(moved>5){v.x-=(p[0]-o[0])*v.m;v.y-=(p[1]-o[1])*v.m;clamp()}}
+ ptr.set(e.pointerId,p);if(ptr.size===2){moved=99;const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch&&d)zoom(pinch/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d}});
+top.addEventListener('pointerup',e=>{const one=ptr.size===1;ptr.delete(e.pointerId);pinch=0;if(!one||moved>5)return;const p=pos(e);
+ if(aim){setAim(false);const x=v.x+(p[0]-w/2)*v.m,y=v.y+(p[1]-h/2)*v.m;$('q').value='';place({t:'точка на карте',name:'Моя точка',x,y},true);return}
+ const t=truckAt(...p);if(t){t.say=BEEP[Math.random()*BEEP.length|0];t.till=performance.now()+2400;return}
+ const s=shopAt(...p);if(s)return pick(s);
+ if(mode==='hunt'){const x=Math.round(v.x+(p[0]-w/2)*v.m),y=Math.round(v.y+(p[1]-h/2)*v.m),g=game.items.find(g=>g.net===net.id&&Math.hypot(sx(g.x)-p[0],sy(g.y)-(v.m>13?16:56)-p[1])<26);
+  if(g)return pick({x:g.x,y:g.y,addr:g.addr,net});const n=good.reduce((b,n)=>Math.hypot(n.x-x,n.y-y)<Math.hypot(b.x-x,b.y-y)?n:b);pick({x,y,net,addr:'Моё место, '+n.e.find(e=>e.nm&&e.c>0).nm})}});
+top.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);pinch=0});
+top.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.004),...pos(e))},{passive:false});
+top.addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){fly=null;v.x+=k[0]*90*v.m;v.y+=k[1]*90*v.m;clamp()}else if(e.key==='+'||e.key==='=')zoom(.7);else if(e.key==='-')zoom(1/.7);else return;e.preventDefault()});
+function setAim(a){aim=a;$('aim').setAttribute('aria-pressed',a);top.classList.toggle('aim',a);if(a)$('msg').textContent='Нажмите на карту там, где вы стоите';else tell()}
+$('aim').onclick=()=>setAim(!aim);
+
+// ───── Поиск места
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[-–.,«»"]/g,' ').replace(/(^|\s)(район|метро|м|станция|улица|ул|проспект|пр т|переулок|пер|шоссе|москва)(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();
+const streets=new Map;for(const e of edges)if(e.nm&&(!streets.has(e.nm)||streets.get(e.nm).len<e.len))streets.set(e.nm,e);
+const PL=[...dist.map(d=>({t:'район',name:d.name,x:d.x,y:d.y,d})),...M.metro.map(a=>({t:'метро',name:a[0],x:a[1]*KX,y:H-a[2]*KY})),...M.places.map(a=>({t:'место',name:a[0],x:a[1]*KX,y:H-a[2]*KY})),...[...streets].map(([name,e])=>({t:'улица',name,x:e.p[0],y:e.p[1]}))].map(p=>({...p,k:norm(p.name)})).filter(p=>p.k);
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
+const coords=s=>{const m=s.trim().match(/^(\d{2}[.,]\d+)[\s,;]+(\d{2}[.,]\d+)$/);if(!m)return null;const a=+m[1].replace(',','.'),b=+m[2].replace(',','.');return{t:'координаты',name:a+', '+b,x:(b-M.x0)*1e5*KX,y:H-(a-M.y0)*1e5*KY}};
+function look(s){const st=/(^|\s)(ул|улица|шоссе|проспект|переулок|бульвар|набережная)(?=[\s.]|$)/i.test(s);const c=coords(s);if(c)return c.x>=0&&c.x<=W&&c.y>=0&&c.y<=H?[c]:[];const k=norm(s);if(!k)return[];
+ let r=PL.map(p=>[p.k===k?0:p.k.startsWith(k)?1:p.k.includes(' '+k)?2:p.k.includes(k)&&k.length>2?3:9,p]).filter(a=>a[0]<9);
+ if(!r.length&&k.length>3)r=PL.map(p=>[lev(k,p.k),p]).filter(a=>a[0]<=(k.length>6?2:1));
+ return r.sort((a,b)=>a[0]-b[0]||(st?(b[1].t==='улица')-(a[1].t==='улица'):0)).slice(0,7).map(a=>a[1])}
+let found=[],cur=0;
+function suggest(){found=look($('q').value);cur=0;const u=$('sug');u.replaceChildren(...found.map((p,i)=>{const l=document.createElement('li'),b=document.createElement('span'),s=document.createElement('small');b.textContent=p.name;s.textContent=p.t;l.append(b,s);l.id='s'+i;l.role='option';l.setAttribute('aria-selected',i===cur);l.onpointerdown=e=>e.preventDefault();l.onclick=()=>choose(i);return l}));u.hidden=!found.length;$('q').setAttribute('aria-expanded',!u.hidden);mark()}
+function mark(){[...$('sug').children].forEach((l,i)=>{l.setAttribute('aria-selected',i===cur);if(i===cur)l.scrollIntoView({block:'nearest'})});found.length&&!$('sug').hidden?$('q').setAttribute('aria-activedescendant','s'+cur):$('q').removeAttribute('aria-activedescendant')}
+function shut(){$('sug').hidden=true;$('q').setAttribute('aria-expanded',false);$('q').removeAttribute('aria-activedescendant')}
+function choose(i){const p=found[i];$('q').value=p.name;shut();$('q').blur();place(p)}
+$('q').addEventListener('input',suggest);$('q').addEventListener('blur',()=>setTimeout(shut,120));$('q').addEventListener('focus',()=>{$('q').select()});
+$('q').addEventListener('keydown',e=>{const open=!$('sug').hidden;if(open&&(e.key==='ArrowDown'||e.key==='ArrowUp')){cur=(cur+(e.key==='ArrowDown'?1:found.length-1))%found.length;mark();e.preventDefault()}
+ else if(e.key==='Escape')shut();else if(e.key==='Enter'){e.preventDefault();if(!$('q').value.trim())return;if(!open)suggest();found.length?choose(cur):$('msg').textContent='Такого места не нашли. Карта знает только Москву, примерно до МКАД.'}});
+function place(p,stay){me={x:p.x,y:p.y};area=p.d||dist.find(d=>d.has(p.x,p.y))||null;close();
+ if(!stay){if(p.d){const b=p.d.b;go((b[0]+b[2])/2,(b[1]+b[3])/2,Math.max(2,Math.max((b[2]-b[0])/(w*.85),(b[3]-b[1])/(h*.72))))}else go(p.x,p.y,3)}
+ store.set('place',{t:p.t,name:p.name,x:p.x,y:p.y});tell()}
+function tell(){if(mode==='hunt'){const k=game.items.filter(g=>g.net===net.id).length;$('msg').textContent=k?`Замечено: ${num(k,'зверь','зверя','зверей')}`:'Нажмите туда, где видели уценку';$('near').hidden=!me;return}
+ const l=shops(net);$('msg').textContent=area?`${area.name}: ${num(l.filter(s=>s.d===area).length,'магазин','магазина','магазинов')}`:me?'Вы за пределами районов Москвы':`Вся Москва: ${num(l.length,'магазин','магазина','магазинов')}`;$('near').hidden=!me}
+const byMe=()=>[...shops(net)].sort((a,b)=>Math.hypot(a.x-me.x,a.y-me.y)-Math.hypot(b.x-me.x,b.y-me.y));
+$('near').onclick=()=>pick(byMe()[0]);
+
+// ───── Карточка магазина
+function pick(s){sel=s;$('cn').textContent=s.net.name;$('ca').textContent=s.addr;const H=mode==='hunt';$('util').hidden=H;$('hunt').hidden=!H;if(H)trophies();else{$('junk').textContent=s.junk;$('guard').textContent=s.guard}$('card').hidden=true;void $('card').offsetWidth;$('card').hidden=false;if(H)trucks=[];else{send(s);tick()}
+ const m=Math.min(v.m,3.2),ch=$('card').offsetHeight,wide=w>=700;go(s.x-(wide?90*m:0),s.y+(wide?0:(ch-104)/2-35)*m,m)}
+function close(){sel=null;trucks=[];$('card').hidden=true}
+$('x').onclick=close;
+$('next').onclick=()=>{const o=sel,l=shops(net).filter(s=>s!==o&&!seen.has(s));seen.add(o);const n=l.sort((a,b)=>Math.hypot(a.x-o.x,a.y-o.y)-Math.hypot(b.x-o.x,b.y-o.y))[0];if(n)pick(n);else seen.clear()};
+const seen=new Set;
+$('honk').onclick=()=>{const now=performance.now();trucks.forEach((t,i)=>{t.say=BEEP[(Math.random()*BEEP.length|0)];t.till=now+1800+i*400})};
+// ───── Охота: пользователь сам отмечает уценку, которую видел
+let pct=50;
+const at=g=>sel&&g.net===sel.net.id&&Math.hypot(g.x-sel.x,g.y-sel.y)<2;
+window.trophies=()=>{if(mode==='hunt')tell();if(!sel||mode!=='hunt')return;$('game').replaceChildren(...game.items.filter(at).map(g=>{const e=el('li');e.append(el('b',`Дикий зверь: ${g.name}, −${g.pct}%`),el('span',`Подходить тихо. Замечен ${g.day.split('-').reverse().slice(0,2).join('.')} `));const a=el('div');
+ a.append(act('В холодильник',()=>{editing=null;$('fadd').textContent='Положить на полку';$('fn').value=g.name;$('fd').value=plus(1);undo=null;cheer='';shelf();$('fst').textContent='Добыча почти дома. Проверьте срок на упаковке и положите на полку.';$('fridge').showModal();$('fd').focus()}),act('Ушёл',()=>game.del(g.id)));e.append(a);return e}))};
+document.querySelector('.pct').onclick=e=>{const b=e.target.closest('[data-p]');if(b){pct=+b.dataset.p;for(const o of document.querySelectorAll('[data-p]'))o.setAttribute('aria-pressed',o===b)}};
+$('hform').onsubmit=e=>{e.preventDefault();const name=$('hn').value.trim();if(!name){$('hn').focus();return}game.put({name,pct,net:sel.net.id,x:sel.x,y:sel.y,addr:sel.addr,day:plus(0)});$('hn').value='';pick(sel)};
+function setMode(m){if(m===mode)return;const s=sel;mode=m;store.set('mode',m);for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===m);trucks=[];if(s&&(m==='hunt'||s.times))pick(s);else close();tell()}
+document.querySelector('.seg').onclick=e=>{const b=e.target.closest('[data-mode]');b&&setMode(b.dataset.mode)};
+function tick(){if(!sel||mode==='hunt')return;const now=Date.now()+3*36e5,day=Math.floor(now/864e5)*864e5; // московское время
+ const all=[...sel.times.map(t=>day+t*6e4),day+864e5+sel.times[0]*6e4],hot=all.find(t=>now>=t&&now<t+6e4),n=all.find(t=>t>now),d=Math.ceil((n-now)/1000),z=x=>String(x).padStart(2,'0'),hm=t=>new Date(t).toISOString().slice(11,16);
+ $('cl').textContent=hot?'Утилизация':'До следующей утилизации';$('left').textContent=hot?'Выносят!':`${z(d/3600|0)}:${z((d/60|0)%60)}:${z(d%60)}`;
+ $('when').textContent=(hot?'Следующая ':'')+(n<day+864e5?'сегодня':'завтра')+' в '+hm(n)+' по Москве'+(me?`, от вас ${far(Math.hypot(sel.x-me.x,sel.y-me.y))}`:'');
+ const t=trucks.filter(t=>t.to).sort((a,b)=>a.rest-b.rest)[0],load=trucks.find(t=>t.stop>0);$('eta').textContent=load?`«${load.name}» уже грузит`:t?`«${t.name}» в ${far(t.rest)} отсюда`:trucks.length?'все разъехались, сейчас вернутся':'застрял в пробке'}
+const far=m=>m<950?Math.max(10,Math.round(m/10)*10)+' м':(m/1000).toFixed(1).replace('.',',')+' км';
+setInterval(tick,500);
+
+// ───── Выбор сети и тарифа
+function choice(n){const same=n===net;net=n;if(!same||pro)ad();store.set('net',n.id);close();seen.clear();nets();tell()}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){const id=b.dataset.n;choice(NETS.find(n=>n.id===id));document.querySelector(`[data-n=${id}]`).focus({preventScroll:true})}});
+$('buy').onclick=()=>{pro=!pro;store.set('pro',pro);$('dlg').close();strips();choice(pro?NETS.find(n=>n.pro):net.pro?NETS[0]:net)};
+
+// ───── Старт
+const was=store.get('place'),st=was&&(PL.find(p=>p.t===was.t&&p.name===was.name)||was)||PL.find(p=>p.d&&p.name==='Хамовники');
+$('q').value=st.t==='точка на карте'?'':st.name;place(st);if(fly){Object.assign(v,fly.b);fly=null}clamp();
+if(store.get('mode')==='hunt')setMode('hunt');
+requestAnimationFrame(frame);
+}
+cloud();
+// Черновики переживают обновление страницы
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({fn:$('fn').value,fd:$('fd').value,hn:$('hn').value}));hot?.ready?.(d=>{if(d)for(const k of['fn','fd','hn'])if(d[k])$(k).value=d[k]});
+}
+</script></body></html>
